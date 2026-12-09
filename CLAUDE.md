@@ -12,7 +12,7 @@ Private, single-user B2B prospecting app for selling custom AI agents (usebanky.
 - Pipeline stage (kanban) is separate from the per-prospect journey (stages → tasks). Progress = completed / applicable tasks.
 - Follow-ups are scheduled from the actual send date in UK business days (`shared/dates.ts`). Replies pause follow-ups; opt-out cancels outreach.
 - "Continue with AI" builds copy-ready prompts (`shared/prompts.ts`), including "Write outreach".
-- Email: one-click send of an approved draft via the cf-mail Worker (service binding `CFMAIL`, secret `CFMAIL_API_KEY`), see `worker/mail.ts`. Idempotency key per message, follow-ups threaded, subjects shortened at the first dash. Replies captured by 10-minute cron poll and optional signed webhook (`CFMAIL_WEBHOOK_SECRET`).
+- Email: one-click send of an approved draft via the cf-mail Worker (service binding `CFMAIL`, secret `CFMAIL_API_KEY`), see `worker/mail.ts`. Idempotency key per message, follow-ups threaded. The subject is sent exactly as written and can be edited in the Send dialog before sending. Replies captured by 10-minute cron poll and optional signed webhook (`CFMAIL_WEBHOOK_SECRET`).
 - Hard rules: never send anything without the user pressing Send; never invent facts, people or email addresses; respect opt-out / do-not-contact.
 
 ## Auth

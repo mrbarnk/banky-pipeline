@@ -8,7 +8,6 @@ import { CHANNELS, REPLY_CLASSES } from '../../../shared/constants';
 import { fmtDate, humanize } from '../../lib/format';
 import { DueBadge } from '../../components/bits';
 import type { Message, Workspace } from '../../../shared/types';
-import { shortSubject } from '../../../shared/logic';
 
 const STATUS_TONE: Record<string, 'grey' | 'green' | 'blue' | 'amber' | 'red' | 'violet'> = {
   draft: 'grey', ready: 'violet', sent: 'green', received: 'blue', paused: 'amber', cancelled: 'red', superseded: 'grey',
@@ -164,12 +163,13 @@ function SendEmailModal({ m, onDone }: { m: Message; onDone: () => void }) {
   const run = useRun();
   const mail = useMailStatus();
   const [to, setTo] = useState('');
+  const [subject, setSubject] = useState<string | null>(null);
   const preview = useQuery({
     queryKey: ['email-preview', m.id, to],
     queryFn: () => api<{ to: string; subject: string; threaded: boolean }>(`/messages/${m.id}/email-preview${to ? `?to=${encodeURIComponent(to)}` : ''}`),
     retry: false,
   });
-  const send = useAction(() => api<{ to: string; duplicate: boolean }>(`/messages/${m.id}/send-email`, { body: to ? { to } : {} }));
+  const send = useAction(() => api<{ to: string; duplicate: boolean }>(`/messages/${m.id}/send-email`, { body: { ...(to ? { to } : {}), ...(subject?.trim() ? { subject: subject.trim() } : {}) } }));
   const err = preview.error as Error | null;
   return (
     <div className="space-y-3 text-[13px]">
@@ -179,7 +179,8 @@ function SendEmailModal({ m, onDone }: { m: Message; onDone: () => void }) {
         <span className="flex flex-wrap items-center gap-2">
           <span className="font-medium break-all">{preview.data?.to ?? (to || '…')}</span>
         </span>
-        <span className="text-muted">Subject</span><span className="font-medium">{preview.data?.subject ?? shortSubject(m.subject) ?? '…'}</span>
+        <span className="self-center text-muted">Subject</span>
+        <Input aria-label="Subject" className="font-medium" value={subject ?? preview.data?.subject ?? m.subject ?? ''} onChange={(e) => setSubject(e.target.value)} />
         {preview.data?.threaded && <><span /><span className="text-xs text-muted">Sent as a reply in the same thread as your first email.</span></>}
       </div>
       <div className="max-h-64 overflow-y-auto whitespace-pre-wrap rounded-md border border-line p-3 leading-relaxed">{m.body}</div>
@@ -192,7 +193,7 @@ function SendEmailModal({ m, onDone }: { m: Message; onDone: () => void }) {
         <Button onClick={onDone}>Cancel</Button>
         <Button
           variant="primary"
-          disabled={!preview.data || !!err}
+          disabled={!preview.data || !!err || subject?.trim() === ''}
           loading={send.isPending}
           onClick={async () => {
             const r = await run(() => send.mutateAsync(undefined));
@@ -254,7 +255,7 @@ function Bubble({ m, w, onEdit, onSent, onRevisions, onEmail }: { m: Message; w:
   const toEmail = contact?.email ?? (m.recipient && m.recipient.includes('@') ? m.recipient : null);
   const isEmail = m.channel === 'email' || (!m.channel && !!toEmail);
   const mailto = toEmail && isEmail
-    ? `mailto:${encodeURIComponent(toEmail)}?${[m.subject ? `subject=${encodeURIComponent(shortSubject(m.subject))}` : '', `body=${encodeURIComponent(m.body ?? '')}`].filter(Boolean).join('&')}`
+    ? `mailto:${encodeURIComponent(toEmail)}?${[m.subject ? `subject=${encodeURIComponent(m.subject)}` : '', `body=${encodeURIComponent(m.body ?? '')}`].filter(Boolean).join('&')}`
     : null;
   const canSend = editable && !internal && m.direction === 'outbound' && !['cancelled', 'superseded'].includes(m.status) && !w.prospect.opted_out && !contact?.do_not_contact;
   return (
@@ -267,7 +268,7 @@ function Bubble({ m, w, onEdit, onSent, onRevisions, onEmail }: { m: Message; w:
           {m.classification && <Badge tone="blue">{REPLY_CLASSES.find(([k]) => k === m.classification)?.[1] ?? m.classification}</Badge>}
           <span className="ml-auto text-muted">{m.sent_at ? fmtDate(m.sent_at, { time: true }) : `drafted ${fmtDate(m.created_at)}`}</span>
         </div>
-        {m.subject && <div className="mb-1 font-medium">{shortSubject(m.subject)}</div>}
+        {m.subject && <div className="mb-1 font-medium">{m.subject}</div>}
         <div className="whitespace-pre-wrap text-[13px] leading-relaxed">{m.body}</div>
         {(m.condition_text || m.scheduled_date) && editable && (
           <div className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-muted">
@@ -299,7 +300,7 @@ function Bubble({ m, w, onEdit, onSent, onRevisions, onEmail }: { m: Message; w:
               <Mail className="size-3.5" />Open in email app
             </a>
           )}
-          <CopyButton text={() => (m.subject ? `${shortSubject(m.subject)}\n\n${m.body}` : m.body)} />
+          <CopyButton text={() => (m.subject ? `${m.subject}\n\n${m.body}` : m.body)} />
           {m.subject && <CopyButton text={m.body} label="Copy body" />}
           {editable && !internal && (
             <>

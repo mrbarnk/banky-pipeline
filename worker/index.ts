@@ -182,8 +182,8 @@ api.get('/messages/:id/email-preview', async (c) => {
   return c.json({ to: r.to, subject: r.subject, threaded: !!r.thread });
 });
 api.post('/messages/:id/send-email', async (c) => {
-  const body = await parse(c, z.object({ to: z.string().max(320).optional() }));
-  return c.json(await mail.send(c.env, c.req.param('id'), body.to));
+  const body = await parse(c, z.object({ to: z.string().max(320).optional(), subject: z.string().max(300).optional() }));
+  return c.json(await mail.send(c.env, c.req.param('id'), body.to, body.subject));
 });
 api.post('/prospects/:id/replies', async (c) => c.json({ id: await svc.recordReply(c.env.DB, c.req.param('id'), await parse(c, ReplyBody)) }, 201));
 

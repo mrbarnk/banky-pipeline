@@ -329,6 +329,16 @@ describe('cf-mail: one-click send and reply capture', () => {
     expect((await ws('UK-007')).messages.find((m: any) => m.id === 'UK-007-M01').status).toBe('draft');
   });
 
+  it('sends the subject as written, or the one edited in the send dialog', async () => {
+    await importFile(uk007);
+    const { sent, e } = setup();
+    const orig = (await ws('UK-007')).messages.find((x: any) => x.id === 'UK-007-M01').subject;
+    expect((await call('GET', '/api/messages/UK-007-M01/email-preview', undefined, e)).json.subject).toBe(orig);
+    expect((await call('POST', '/api/messages/UK-007-M01/send-email', { subject: '  Tenant enquiries – a quick idea  ' }, e)).status).toBe(200);
+    expect(sent[0].body.subject).toBe('Tenant enquiries – a quick idea');
+    expect((await ws('UK-007')).messages.find((x: any) => x.id === 'UK-007-M01').subject).toBe('Tenant enquiries – a quick idea');
+  });
+
   it('sends a draft once, marks it sent, and threads the follow-up', async () => {
     await importFile(uk007);
     const { sent, e } = setup();
@@ -402,12 +412,3 @@ describe('cf-mail: one-click send and reply capture', () => {
   });
 });
 
-describe('short subjects', () => {
-  it('keeps only the part before a dash', async () => {
-    const { shortSubject } = await import('../shared/logic');
-    expect(shortSubject('An idea for Kings & Co Lettings — Kings Two-Branch Landlord Desk')).toBe('An idea for Kings & Co Lettings');
-    expect(shortSubject('Quick question – two branches')).toBe('Quick question');
-    expect(shortSubject('Follow-up on tenant enquiries')).toBe('Follow-up on tenant enquiries');
-    expect(shortSubject('— only after')).toBe('— only after');
-  });
-});
