@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #ffffff;
+  --surface: #f7f7f8;
+  --surface-2: #f0f0f2;
+  --line: #e6e6e9;
+  --fg: #111113;
+  --muted: #6b6b74;
+  --accent: #16a34a;
+  --accent-soft: #e9f7ee;
+  --accent-fg: #ffffff;
+}
+.dark {
+  --bg: #0e0f11;
+  --surface: #16171a;
+  --surface-2: #1d1e22;
+  --line: #2a2b30;
+  --fg: #ececef;
+  --muted: #9a9aa3;
+  --accent: #22c55e;
+  --accent-soft: #10291a;
+  --accent-fg: #06140b;
+}
+
+@theme inline {
+  --font-sans: "Inter", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg text-fg font-sans antialiased;
+  font-size: 13.5px;
+  font-feature-settings: "cv11", "ss01";
+}
+* { border-color: var(--line); }
+::selection { background: var(--accent-soft); }
+input, textarea, select, button { font: inherit; color: inherit; }
+.mermaid-host svg { max-width: 100%; height: auto; }

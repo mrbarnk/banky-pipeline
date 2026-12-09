@@ -185,6 +185,7 @@ describe('outreach and replies', () => {
     const fu1 = w.tasks.find((t: any) => t.id === 'UK-007-T09');
     expect(fu1.due_date).toBe('2026-12-29');
     expect(w.messages.find((m: any) => m.id === 'UK-007-M03').scheduled_date).toBe('2026-12-29');
+    expect(w.stages.find((s: any) => s.id === 'UK-007-ST07').status).toBe('completed'); // journey stage follows its tasks
 
     await call('POST', '/api/messages/UK-007-M03/sent', { sent_at: '2026-12-29T09:00:00Z' });
     w = await ws('UK-007');

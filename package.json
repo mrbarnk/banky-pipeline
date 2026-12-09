@@ -13,7 +13,8 @@
     "db:migrate:local": "wrangler d1 migrations apply banky_pipeline --local",
     "db:migrate:remote": "wrangler d1 migrations apply banky_pipeline --remote",
     "deploy": "npm run build && wrangler d1 migrations apply banky_pipeline --remote && wrangler deploy",
-    "backup": "wrangler d1 export banky_pipeline --remote --output backups/backup-$(date +%Y%m%d-%H%M%S).sql"
+    "backup": "wrangler d1 export banky_pipeline --remote --output backups/backup-$(date +%Y%m%d-%H%M%S).sql",
+    "seed:build": "tsx scripts/build-seed.ts"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",

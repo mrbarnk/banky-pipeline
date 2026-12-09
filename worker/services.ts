@@ -271,6 +271,7 @@ export async function createTask(db: D1Database, pid: string, input: Record<stri
     activityStmt(pid, 'task_added', `Task added: ${input.title.trim()}`, { task_id: id }, ts),
     touchStmt(pid, ts),
   ]);
+  await syncStages(db, pid);
   return id;
 }
 
@@ -308,6 +309,27 @@ export async function updateTask(db: D1Database, id: string, patch: Record<strin
   if (set.status === 'completed' && cur.kind) {
     const step = cur.kind === 'send_initial' ? 'initial' : /^follow_up_(\d)$/.test(cur.kind) ? (Number(cur.kind.slice(-1)) as 1 | 2 | 3) : null;
     if (step) stmts.push(...(await outreachStep(db, cur.prospect_id, step, String(set.completed_at), { skipTaskId: id })));
+  }
+  await batch(db, stmts);
+  await syncStages(db, cur.prospect_id);
+}
+
+/**
+ * Keep journey stage statuses in line with their tasks, unless you set the stage status by hand.
+ */
+export async function syncStages(db: D1Database, pid: string) {
+  const stages = hydrateAll<Stage>(await all(db, 'SELECT * FROM stages WHERE prospect_id = ?', pid));
+  const tasks = hydrateAll<Task>(await all(db, 'SELECT * FROM tasks WHERE prospect_id = ?', pid));
+  const ts = now();
+  const stmts: Stmt[] = [];
+  for (const st of stages) {
+    if (st.edited_fields.includes('status') || st.status === 'skipped') continue;
+    const app = tasks.filter((t) => t.stage_id === st.id && isApplicable(t));
+    if (!app.length) continue;
+    const done = app.every((t) => t.status === 'completed');
+    const started = app.some((t) => ['completed', 'in_progress'].includes(t.status));
+    const want = done ? 'completed' : started ? 'in_progress' : st.status === 'completed' ? 'not_started' : st.status;
+    if (want !== st.status) stmts.push(stmt('UPDATE stages SET status = ?, updated_at = ? WHERE id = ?', want, ts, st.id));
   }
   await batch(db, stmts);
 }
@@ -438,6 +460,7 @@ export async function markSent(db: D1Database, id: string, sentAt?: string) {
   const step = messageStep(cur.type);
   if (step) stmts.push(...(await outreachStep(db, cur.prospect_id, step, at)));
   await batch(db, stmts);
+  await syncStages(db, cur.prospect_id);
 }
 
 export type ReplyInput = {
@@ -514,6 +537,7 @@ export async function recordReply(db: D1Database, pid: string, input: ReplyInput
     stmts.push(activityStmt(pid, 'stage', `Stage changed: ${stageLabel(p.stage)} → Replied`, { from: p.stage, to: 'replied' }, ts));
   }
   await batch(db, stmts);
+  await syncStages(db, pid);
   return id;
 }
 
