@@ -14,7 +14,8 @@
     "db:migrate:remote": "wrangler d1 migrations apply banky_pipeline --remote",
     "deploy": "npm run build && wrangler d1 migrations apply banky_pipeline --remote && wrangler deploy",
     "backup": "wrangler d1 export banky_pipeline --remote --output backups/backup-$(date +%Y%m%d-%H%M%S).sql",
-    "seed:build": "tsx scripts/build-seed.ts"
+    "seed:build": "tsx scripts/build-seed.ts",
+    "deploy:embedded": "npm run build && tsx scripts/embed-assets.ts && wrangler d1 migrations apply banky_pipeline --remote && wrangler deploy -c wrangler.embedded.jsonc"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.7",

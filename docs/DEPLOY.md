@@ -20,6 +20,14 @@ npm run deploy
 
 This builds the UI, applies the migrations to the remote database (schema plus UK-001 and UK-002) and deploys the Worker. It prints a URL like `https://banky-pipeline.<your-subdomain>.workers.dev`.
 
+If the static-asset upload step fails (for example from a sandbox whose proxy rewrites the upload token), use the alternative, which bundles the UI into the Worker itself (about 1.8 MB gzipped, within Worker limits):
+
+```bash
+npm run deploy:embedded
+```
+
+It uses `wrangler.embedded.jsonc`; keep its `d1_databases` and `vars` in sync with `wrangler.jsonc`.
+
 At this point the page loads, but every API call returns **401**. That is deliberate: the API refuses all requests until Cloudflare Access is configured.
 
 ## 3. Protect it with Cloudflare Access
@@ -45,11 +53,7 @@ In `wrangler.jsonc`, set:
 }
 ```
 
-Then deploy again:
-
-```bash
-npm run deploy
-```
+Then deploy again (`npm run deploy`, or `npm run deploy:embedded`; set the vars in `wrangler.embedded.jsonc` too if you use that).
 
 Visit the URL: Access asks you to log in, and the app loads with your data. The Worker verifies the signed Access token on every API request, so even a request that somehow bypasses the edge is rejected.
 

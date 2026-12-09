@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "banky-pipeline",
   "main": "worker/index.ts",
+  "workers_dev": true,
+  "preview_urls": false,
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
@@ -13,8 +15,7 @@
     {
       "binding": "DB",
       "database_name": "banky_pipeline",
-      // Replace with the id printed by `wrangler d1 create banky_pipeline`
-      "database_id": "00000000-0000-0000-0000-000000000000",
+            "database_id": "5ff0b4ed-c942-42ba-a109-0fc0db324c91",
       "migrations_dir": "migrations"
     }
   ],

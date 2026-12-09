@@ -1,0 +1,27 @@
+// Alternative deploy config: frontend bundled into the Worker (no Static Assets upload).
+// Keep d1/vars in sync with wrangler.jsonc.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "banky-pipeline",
+  "main": "worker/embedded.ts",
+  "rules": [{ "type": "Data", "globs": ["**/*.bin"], "fallthrough": false }],
+  "workers_dev": true,
+  "preview_urls": false,
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "banky_pipeline",
+            "database_id": "5ff0b4ed-c942-42ba-a109-0fc0db324c91",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // Set these to your Cloudflare Access team domain and application AUD tag.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+    // Optional: comma-separated list of emails allowed in (defence in depth on top of Access).
+    "ALLOWED_EMAILS": ""
+  }
+}
