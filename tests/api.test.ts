@@ -71,6 +71,31 @@ describe('password login', () => {
   }, 10000);
 });
 
+describe('re-upload without ids', () => {
+  it('matches nested items by what they are instead of duplicating them', async () => {
+    const strip = (f: any, importId: string) => {
+      const c = clone(f);
+      c.import_id = importId;
+      for (const p of c.prospects ?? [c]) for (const k of ['sources', 'notes', 'research', 'opportunities', 'meetings']) for (const x of (p[k] ?? []) as any[]) delete x.id;
+      return c;
+    };
+    const counts = async (id: string) => {
+      const w = await ws(id);
+      return { tasks: w.tasks.length, messages: w.messages.length, contacts: w.contacts.length, records: w.records.length, stages: w.stages.length };
+    };
+    const first = await importFile(strip(uk007, 'noid-1'));
+    expect(first.status).toBe(200);
+    const id = uk007.prospect?.external_id ?? uk007.prospects?.[0]?.prospect?.external_id ?? 'UK-007';
+    const before = await counts(id);
+    expect(before.records).toBeGreaterThan(0);
+    const second = strip(uk007, 'noid-2');
+    (second.prospects?.[0] ?? second).prospect.notes = 'updated later';
+    const r = await importFile(second);
+    expect(r.status).toBe(200);
+    expect(await counts(id)).toEqual(before);
+  });
+});
+
 describe('seed and prospects', () => {
   it('has RiverHomes and the job lead, with the right next action', async () => {
     const list = (await call('GET', '/api/prospects')).json;

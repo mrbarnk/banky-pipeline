@@ -178,14 +178,35 @@ function mapProspect(p: z.infer<typeof ProspectIn>, top: ProspectPayload) {
   } as Record<string, unknown>;
 }
 
-function mapNested(payload: ProspectPayload, pid: string, idFor: (prefix: string, given?: string) => string): Mapped[] {
+type IdFor = (prefix: string, given: string | undefined, natural: string | undefined) => string;
+const nk = (...parts: unknown[]) => {
+  const v = parts.map((x) => (x == null ? '' : String(x).trim().toLowerCase().replace(/\s+/g, ' '))).join('|');
+  return v.replace(/\|/g, '') ? v : undefined;
+};
+
+/** Natural keys identify an item that came without an id, so re-uploads update it instead of duplicating it. */
+export function naturalKey(table: string, row: any): string | undefined {
+  switch (table) {
+    case 'stages': return nk('stage', row.title);
+    case 'tasks': return nk('task', row.title);
+    case 'messages': return nk('msg', row.type, row.direction ?? 'outbound', row.subject || String(row.body ?? '').slice(0, 120));
+    case 'contacts': return row.email ? nk('contact-email', row.email) : nk('contact-name', row.name);
+    case 'records': {
+      const d = typeof row.data === 'string' ? JSON.parse(row.data || '{}') : row.data ?? {};
+      return nk('rec', row.kind, row.title || d.url || d.source_url || (row.kind === 'note' ? String(d.body ?? d.content ?? d.text ?? '').slice(0, 120) : ''));
+    }
+  }
+  return undefined;
+}
+
+function mapNested(payload: ProspectPayload, pid: string, idFor: IdFor): Mapped[] {
   const out: Mapped[] = [];
   (payload.stages ?? []).forEach((s, i) => {
-    const id = idFor('ST', s.id);
+    const id = idFor('ST', s.id, naturalKey('stages', s));
     out.push({ table: 'stages', id, label: s.title, cols: { title: s.title, position: s.position ?? i + 1, status: s.status ?? undefined } });
   });
   (payload.tasks ?? []).forEach((t, i) => {
-    const id = idFor('T', t.id);
+    const id = idFor('T', t.id, naturalKey('tasks', t));
     const extra = pick(t, ['id', 'stage_id', 'title', 'description', 'status', 'priority', 'due_date', 'completed_date', 'dependencies', 'conditional', 'kind', 'message_id', 'notes', 'position']);
     out.push({
       table: 'tasks',
@@ -210,7 +231,7 @@ function mapNested(payload: ProspectPayload, pid: string, idFor: (prefix: string
     });
   });
   (payload.messages ?? []).forEach((m) => {
-    const id = idFor('M', m.id);
+    const id = idFor('M', m.id, naturalKey('messages', m));
     const extra = pick(m, ['id', 'type', 'channel', 'direction', 'sender', 'recipient', 'contact_id', 'subject', 'body', 'status', 'classification', 'created_date', 'scheduled_date', 'sent_date', 'stage_id', 'condition', 'reply_to_message_id']);
     out.push({
       table: 'messages',
@@ -238,7 +259,7 @@ function mapNested(payload: ProspectPayload, pid: string, idFor: (prefix: string
     });
   });
   (payload.contacts ?? []).forEach((c) => {
-    const id = idFor('C', c.id);
+    const id = idFor('C', c.id, naturalKey('contacts', { email: c.business_email, name: c.name }));
     const extra = pick(c, ['id', 'name', 'job_title', 'business_email', 'email_confidence', 'business_phone', 'linkedin_profile', 'source_url', 'verification_date', 'primary', 'do_not_contact', 'contact_notes']);
     out.push({
       table: 'contacts',
@@ -263,8 +284,8 @@ function mapNested(payload: ProspectPayload, pid: string, idFor: (prefix: string
   for (const [key, spec] of Object.entries(RECORD_SPECS)) {
     const list = (payload as any)[key] as any[] | undefined;
     (list ?? []).forEach((r, i) => {
-      const id = idFor(spec.prefix, r.id);
       const title = r[spec.titleKey] ?? (spec.kind === 'note' ? null : r.title ?? null);
+      const id = idFor(spec.prefix, r.id, naturalKey('records', { kind: spec.kind, title, data: r }));
       const data = pick(r, ['id', spec.titleKey]);
       out.push({ table: 'records', id, label: title ?? spec.kind, cols: { kind: spec.kind, title, position: i + 1 }, data });
     });
@@ -492,7 +513,29 @@ async function planProspect(
 
   // --- nested records ---
   const usedIds = new Set<string>();
-  const idFor = (prefix: string, given?: string) => given || newId(`${pid}-${prefix}`);
+  // Items without an id are matched to an existing item of this prospect by what they are
+  // (task title, contact email, message type + subject, record title/URL), so re-uploads don't duplicate them.
+  const byNatural = new Map<string, string>();
+  if (existing) {
+    for (const t of ['stages', 'tasks', 'messages', 'contacts', 'records'] as const) {
+      for (const r of await all<any>(db, `SELECT * FROM ${t} WHERE prospect_id = ?`, pid)) {
+        const k = naturalKey(t, r);
+        if (k && !byNatural.has(`${t}:${k}`)) byNatural.set(`${t}:${k}`, r.id);
+      }
+    }
+  }
+  const prefixTable: Record<string, string> = { ST: 'stages', T: 'tasks', M: 'messages', C: 'contacts' };
+  const claimed = new Set<string>();
+  const idFor: IdFor = (prefix, given, natural) => {
+    if (given) return given;
+    const table = prefixTable[prefix] ?? 'records';
+    const hit = natural ? byNatural.get(`${table}:${natural}`) : undefined;
+    if (hit && !claimed.has(hit)) {
+      claimed.add(hit);
+      return hit;
+    }
+    return newId(`${pid}-${prefix}`);
+  };
   const nested = mapNested(payload, pid, idFor);
 
   const tables: Collection[] = ['stages', 'tasks', 'messages', 'contacts', 'records'];
