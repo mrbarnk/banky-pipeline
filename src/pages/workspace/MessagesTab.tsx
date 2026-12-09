@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { MessageSquareReply, PenLine, Plus, Send, History, Pencil, Ban, CheckCheck, StickyNote } from 'lucide-react';
+import { MessageSquareReply, PenLine, Plus, Send, History, Pencil, Ban, CheckCheck, StickyNote, Mail } from 'lucide-react';
 import { api, useAction } from '../../lib/api';
 import { Badge, Button, CopyButton, Empty, Field, Input, Modal, Select, Textarea, cn, useConfirm, useRun, Section } from '../../components/ui';
 import { CHANNELS, REPLY_CLASSES } from '../../../shared/constants';
@@ -200,6 +200,12 @@ function Bubble({ m, w, onEdit, onSent, onRevisions }: { m: Message; w: Workspac
   const contact = w.contacts.find((c) => c.id === m.contact_id);
   const inbound = m.direction === 'inbound', internal = m.direction === 'internal';
   const editable = !['sent', 'received'].includes(m.status);
+  const toEmail = contact?.email ?? (m.recipient && m.recipient.includes('@') ? m.recipient : null);
+  const isEmail = m.channel === 'email' || (!m.channel && !!toEmail);
+  const mailto = toEmail && isEmail
+    ? `mailto:${encodeURIComponent(toEmail)}?${[m.subject ? `subject=${encodeURIComponent(m.subject)}` : '', `body=${encodeURIComponent(m.body ?? '')}`].filter(Boolean).join('&')}`
+    : null;
+  const canSend = editable && !internal && m.direction === 'outbound' && !['cancelled', 'superseded'].includes(m.status) && !w.prospect.opted_out && !contact?.do_not_contact;
   return (
     <div className={cn('flex', inbound ? 'justify-start' : internal ? 'justify-center' : 'justify-end')}>
       <div className={cn('w-full max-w-2xl rounded-xl border p-3', inbound ? 'border-blue-200 bg-blue-50/50 dark:border-blue-900 dark:bg-blue-950/30' : internal ? 'border-dashed border-line bg-surface' : m.status === 'sent' ? 'border-accent/30 bg-accent-soft/50' : 'border-line bg-bg')}>
@@ -218,7 +224,27 @@ function Bubble({ m, w, onEdit, onSent, onRevisions }: { m: Message; w: Workspac
             {m.condition_text && <span>· {m.condition_text}</span>}
           </div>
         )}
+        {canSend && (toEmail || contact?.linkedin_url) && (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 rounded-md bg-surface-2/60 px-2 py-1.5 text-xs">
+            {toEmail ? (
+              <>
+                <span className="text-muted">Send to</span>
+                <span className="font-medium break-all">{toEmail}</span>
+                {contact?.email_confidence && contact.email_confidence !== 'confirmed' && <Badge tone="amber">{humanize(contact.email_confidence)} email</Badge>}
+                <CopyButton text={toEmail} label="Copy address" />
+              </>
+            ) : null}
+            {!isEmail && contact?.linkedin_url && (
+              <a href={contact.linkedin_url} target="_blank" rel="noopener noreferrer" className="font-medium text-accent hover:underline">Open LinkedIn profile ↗</a>
+            )}
+          </div>
+        )}
         <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-line/60 pt-2">
+          {canSend && mailto && (
+            <a href={mailto} className="inline-flex h-7 items-center gap-1.5 rounded-md bg-accent px-2.5 text-xs font-medium text-white hover:opacity-90">
+              <Mail className="size-3.5" />Open in email app
+            </a>
+          )}
           <CopyButton text={() => (m.subject ? `${m.subject}\n\n${m.body}` : m.body)} />
           {m.subject && <CopyButton text={m.body} label="Copy body" />}
           {editable && !internal && (
@@ -260,7 +286,7 @@ export function MessagesTab({ w }: { w: Workspace }) {
         <Button onClick={() => setModal({ kind: 'new' })}><PenLine className="size-4" />New draft</Button>
         <Button onClick={() => setModal({ kind: 'note' })}><StickyNote className="size-4" />Log call or meeting</Button>
         {w.prospect.opted_out ? <Badge tone="red">Opted out — outreach disabled</Badge> : null}
-        <span className="ml-auto text-xs text-muted">Nothing is sent from here. Copy, send it yourself, then mark as sent.</span>
+        <span className="ml-auto text-xs text-muted">Nothing is sent from here. Open it in your email app (or copy it), send it yourself, then press “Mark as sent”.</span>
       </div>
 
       <Section title="Conversation" count={history.length}>
