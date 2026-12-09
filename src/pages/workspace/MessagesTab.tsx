@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { MessageSquareReply, PenLine, Plus, Send, History, Pencil, Ban, CheckCheck, StickyNote, Mail } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { MessageSquareReply, PenLine, Send, History, Pencil, Ban, CheckCheck, StickyNote, Mail, Bot } from 'lucide-react';
 import { api, useAction } from '../../lib/api';
 import { Badge, Button, CopyButton, Empty, Field, Input, Modal, Select, Textarea, cn, useConfirm, useRun, Section } from '../../components/ui';
 import { CHANNELS, REPLY_CLASSES } from '../../../shared/constants';
@@ -294,7 +295,19 @@ export function MessagesTab({ w }: { w: Workspace }) {
       </Section>
 
       <Section title="Drafts and planned messages" count={queue.length}>
-        {queue.length === 0 ? <Empty icon={Plus} title="No drafts" /> : <div className="space-y-3">{queue.map((m) => <Bubble key={m.id} m={m} w={w} onEdit={() => setModal({ kind: 'edit', m })} onSent={() => setModal({ kind: 'sent', m })} onRevisions={() => setModal({ kind: 'rev', m })} />)}</div>}
+        {queue.length === 0 ? (
+          <div className="rounded-lg border border-dashed border-line p-5 text-center">
+            <div className="text-sm font-medium">No email drafts for {w.prospect.company_name} yet</div>
+            <p className="mx-auto mt-1 max-w-md text-xs text-muted">
+              Drafts come from your ChatGPT research. Get a ready-made prompt, paste it into ChatGPT, then upload the JSON it gives back. The emails appear here.
+              {!w.contacts.some((c) => c.email) && ' No email address is recorded for this prospect yet, so ChatGPT will also add a task to confirm one.'}
+            </p>
+            <div className="mt-3 flex flex-wrap justify-center gap-2">
+              <Link to={`/p/${w.prospect.id}/messages?ai=outreach`} replace><Button variant="primary" size="sm"><Bot className="size-3.5" />Get drafts from ChatGPT</Button></Link>
+              <Button size="sm" onClick={() => setModal({ kind: 'new' })}><PenLine className="size-3.5" />Write one myself</Button>
+            </div>
+          </div>
+        ) : <div className="space-y-3">{queue.map((m) => <Bubble key={m.id} m={m} w={w} onEdit={() => setModal({ kind: 'edit', m })} onSent={() => setModal({ kind: 'sent', m })} onRevisions={() => setModal({ kind: 'rev', m })} />)}</div>}
       </Section>
 
       {closed.length > 0 && (

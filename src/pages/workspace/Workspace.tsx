@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Bot, Download, Globe, Pencil, Archive, ArchiveRestore, ChevronLeft, Trash2 } from 'lucide-react';
 import { api, download, useAction, useWorkspace, useSettings } from '../../lib/api';
 import { Badge, Button, CopyButton, ErrorBox, Field, Input, Loading, Modal, Progress, Select, Textarea, cn, useConfirm, useRun } from '../../components/ui';
@@ -100,9 +100,9 @@ function DetailsModal({ w, onClose }: { w: Workspace; onClose: () => void }) {
   );
 }
 
-function AiModal({ w, onClose }: { w: Workspace; onClose: () => void }) {
+function AiModal({ w, onClose, initial }: { w: Workspace; onClose: () => void; initial?: PromptType }) {
   const hasReply = w.messages.some((m) => m.direction === 'inbound');
-  const [type, setType] = useState<PromptType>(hasReply && w.tasks.some((t) => t.kind === 'respond_reply' && t.status !== 'completed') ? 'reply' : 'context');
+  const [type, setType] = useState<PromptType>(initial ?? (hasReply && w.tasks.some((t) => t.kind === 'respond_reply' && t.status !== 'completed') ? 'reply' : 'context'));
   const [objective, setObjective] = useState('');
   const [exp, setExp] = useState<any>(null);
   const [err, setErr] = useState<unknown>(null);
@@ -164,6 +164,16 @@ export function WorkspacePage() {
   const nav = useNavigate();
   const { data: w, isLoading, error } = useWorkspace(id);
   const [modal, setModal] = useState<'details' | 'ai' | null>(null);
+  // ?ai=<prompt type> opens "Continue with AI" on that prompt (used by empty states elsewhere).
+  const [params, setParams] = useSearchParams();
+  const aiParam = params.get('ai') as PromptType | null;
+  useEffect(() => {
+    if (aiParam && PROMPT_TYPES.some(([k]) => k === aiParam)) setModal('ai');
+  }, [aiParam]);
+  const closeModal = () => {
+    setModal(null);
+    if (aiParam) setParams((p) => { p.delete('ai'); return p; }, { replace: true });
+  };
   const run = useRun();
   const patch = useAction((body: any) => api(`/prospects/${id}`, { method: 'PATCH', body }));
 
@@ -237,7 +247,7 @@ export function WorkspacePage() {
         )}
       </div>
 
-      <div className="mt-5 flex gap-1 overflow-x-auto border-b border-line">
+      <div className="mt-5 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {TABS.map(([k, l]) => {
           const count = k === 'messages' ? w.messages.length : k === 'contacts' ? w.contacts.length : k === 'research' ? w.records.filter((r) => ['research', 'opportunity'].includes(r.kind)).length : null;
           return (
@@ -268,7 +278,7 @@ export function WorkspacePage() {
       )}
 
       <Modal open={modal === 'details'} onClose={() => setModal(null)} title={`${p.id} details`} wide>{modal === 'details' && <DetailsModal w={w} onClose={() => setModal(null)} />}</Modal>
-      <Modal open={modal === 'ai'} onClose={() => setModal(null)} title="Continue with AI" wide>{modal === 'ai' && <AiModal w={w} onClose={() => setModal(null)} />}</Modal>
+      <Modal open={modal === 'ai'} onClose={closeModal} title="Continue with AI" wide>{modal === 'ai' && <AiModal w={w} onClose={closeModal} initial={aiParam && PROMPT_TYPES.some(([k]) => k === aiParam) ? aiParam : undefined} />}</Modal>
     </div>
   );
 }
