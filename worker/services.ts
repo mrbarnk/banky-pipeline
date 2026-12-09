@@ -22,10 +22,12 @@ export async function getSettings(db: D1Database) {
     display_timezone: (s.display_timezone as string) ?? 'Europe/London',
     sender_name: (s.sender_name as string) ?? '',
     sender_business: (s.sender_business as string) ?? '',
+    sender_email: (s.sender_email as string) ?? '',
+    mail_poll_since: (s.mail_poll_since as string) ?? '',
   };
 }
 export async function putSettings(db: D1Database, patch: Record<string, unknown>) {
-  const allowed = ['follow_up_policy', 'display_timezone', 'sender_name', 'sender_business'];
+  const allowed = ['follow_up_policy', 'display_timezone', 'sender_name', 'sender_business', 'sender_email', 'mail_poll_since'];
   const stmts = Object.entries(patch)
     .filter(([k]) => allowed.includes(k))
     .map(([k, v]) => stmt('INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', k, JSON.stringify(v)));
@@ -473,6 +475,9 @@ export type ReplyInput = {
   classification?: string;
   reply_to_message_id?: string;
   opt_out?: boolean;
+  /** Mail provider id of the inbound email (dedupes webhook/poll deliveries). */
+  provider_id?: string;
+  provider_message_id?: string;
 };
 
 /** Record a client reply: preserves the text, pauses follow-ups, creates a response task. */
@@ -490,6 +495,7 @@ export async function recordReply(db: D1Database, pid: string, input: ReplyInput
       contact_id: input.contact_id ?? null, subject: input.subject ?? null, body: input.body, status: 'received',
       classification: input.classification ?? 'other', reply_to_message_id: input.reply_to_message_id ?? null,
       sent_at: at, created_at: ts, updated_at: ts,
+      provider_id: input.provider_id ?? null, provider_message_id: input.provider_message_id ?? null,
     }),
     activityStmt(pid, 'reply', `Reply received from ${who} via ${input.channel ?? 'email'} (${(input.classification ?? 'other').replace(/_/g, ' ')})`, { message_id: id }, ts),
     touchStmt(pid, ts),

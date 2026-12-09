@@ -40,6 +40,8 @@ export const useProspects = (archived = false) =>
   useQuery({ queryKey: ['prospects', archived], queryFn: () => api<ProspectRow[]>(`/prospects${archived ? '?archived=1' : ''}`) });
 export const useDashboard = () => useQuery({ queryKey: ['dashboard'], queryFn: () => api<any>('/dashboard') });
 export const useTaskViews = () => useQuery({ queryKey: ['tasks'], queryFn: () => api<any>('/tasks') });
+export const useMailStatus = () =>
+  useQuery({ queryKey: ['mail-status'], queryFn: () => api<{ enabled: boolean; from?: string; webhook?: boolean; last_checked?: string | null }>('/mail/status'), staleTime: 60_000 });
 export const useSettings = () => useQuery({ queryKey: ['settings'], queryFn: () => api<any>('/settings') });
 
 /** Mutation that refreshes everything afterwards (single-user app: simple beats clever). */

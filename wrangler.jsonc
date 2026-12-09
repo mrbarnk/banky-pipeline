@@ -19,7 +19,12 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Direct link to the cf-mail Worker (same account) for one-click sending.
+  "services": [{ "binding": "CFMAIL", "service": "cf-mail" }],
+  // Checks for email replies every 10 minutes (fallback if the reply webhook isn't set up).
+  "triggers": { "crons": ["*/10 * * * *"] },
   "vars": {
+    "CFMAIL_BASE_URL": "https://cf-mail.bankole-b6b.workers.dev",
     // Set these to your Cloudflare Access team domain and application AUD tag.
     "ACCESS_TEAM_DOMAIN": "",
     "ACCESS_AUD": "",

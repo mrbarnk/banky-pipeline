@@ -4,6 +4,7 @@ import { authenticate, authMode, checkPassword, sessionCookie, clearCookie } fro
 import { batch, HttpError, type Env } from './db';
 import { planImport } from './importer';
 import * as svc from './services';
+import * as mail from './mail';
 import { MESSAGE_STATUSES, PIPELINE_KEYS, TASK_STATUS_KEYS, RECORD_KINDS } from '../shared/constants';
 
 type Vars = { email: string };
@@ -33,6 +34,22 @@ app.post('/api/login', async (c) => {
 app.post('/api/logout', (c) => {
   c.header('Set-Cookie', clearCookie(isSecure(c.req.url)));
   return c.json({ ok: true });
+});
+
+// cf-mail reply webhook: authenticated by its HMAC signature, not by a user session.
+app.post('/api/webhooks/cfmail', async (c) => {
+  if (!c.env.CFMAIL_WEBHOOK_SECRET) return c.json({ error: 'Not found' }, 404);
+  const raw = await c.req.text();
+  const ok = await mail.verifyWebhook(c.env, raw, c.req.header('x-cfmail-timestamp') ?? null, c.req.header('x-cfmail-signature') ?? null);
+  if (!ok) return c.json({ error: 'Bad signature' }, 401);
+  let evt: any;
+  try {
+    evt = JSON.parse(raw);
+  } catch {
+    return c.json({ error: 'Bad JSON' }, 400);
+  }
+  if (evt?.event !== 'message.received') return c.json({ ok: true, ignored: evt?.event ?? null });
+  return c.json({ ok: true, result: await mail.ingest(c.env, evt.data) });
 });
 
 // Every other API route requires a signed-in user (Cloudflare Access, or the password session).
@@ -157,6 +174,17 @@ api.post('/messages/:id/sent', async (c) => {
   return c.json({ ok: true });
 });
 api.get('/messages/:id/revisions', async (c) => c.json(await svc.messageRevisions(c.env.DB, c.req.param('id'))));
+api.get('/mail/status', async (c) => c.json(await mail.status(c.env)));
+api.post('/mail/check', async (c) => c.json(await mail.check(c.env)));
+api.post('/mail/sync', async (c) => c.json(await mail.poll(c.env)));
+api.get('/messages/:id/email-preview', async (c) => {
+  const r = await mail.prepare(c.env, c.req.param('id'), c.req.query('to') || undefined);
+  return c.json({ to: r.to, subject: r.subject, threaded: !!r.thread });
+});
+api.post('/messages/:id/send-email', async (c) => {
+  const body = await parse(c, z.object({ to: z.string().max(320).optional() }));
+  return c.json(await mail.send(c.env, c.req.param('id'), body.to));
+});
 api.post('/prospects/:id/replies', async (c) => c.json({ id: await svc.recordReply(c.env.DB, c.req.param('id'), await parse(c, ReplyBody)) }, 201));
 
 api.post('/prospects/:id/contacts', async (c) => c.json({ id: await svc.saveContact(c.env.DB, c.req.param('id'), null, await parse(c, ContactBody)) }, 201));
@@ -201,6 +229,7 @@ api.put('/settings', async (c) => {
       display_timezone: z.string().max(60),
       sender_name: z.string().max(200),
       sender_business: z.string().max(200),
+      sender_email: z.union([z.literal(''), z.string().email().max(200)]),
     }).partial(),
   );
   const cur = await svc.getSettings(c.env.DB);
@@ -210,4 +239,11 @@ api.put('/settings', async (c) => {
 
 api.all('*', (c) => c.json({ error: 'Not found' }, 404));
 
-export default app;
+export default {
+  fetch: app.fetch,
+  // Cron fallback: pick up replies even if the webhook isn't set up.
+  async scheduled(_evt: ScheduledController, env: Env, ctx: ExecutionContext) {
+    if (mail.mailEnabled(env)) ctx.waitUntil(mail.poll(env).then(() => undefined, (e) => console.error('mail poll failed', e)));
+  },
+};
+export { app };

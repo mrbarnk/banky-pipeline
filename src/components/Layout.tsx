@@ -74,7 +74,9 @@ export function Layout() {
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem('nav') === 'collapsed');
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
-  useEffect(() => localStorage.setItem('nav', collapsed ? 'collapsed' : 'open'), [collapsed]);
+  useEffect(() => {
+    localStorage.setItem('nav', collapsed ? 'collapsed' : 'open');
+  }, [collapsed]);
   const toggleTheme = () => {
     const d = !dark;
     setDark(d);

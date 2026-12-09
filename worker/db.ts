@@ -9,6 +9,11 @@ export type Env = {
   DEV_AUTH_BYPASS?: string;
   /** Secret (wrangler secret put APP_PASSWORD): enables password login when Access is not used. */
   APP_PASSWORD?: string;
+  /** cf-mail: service binding (preferred) or base URL, API key secret, webhook signing secret. */
+  CFMAIL?: Fetcher;
+  CFMAIL_BASE_URL?: string;
+  CFMAIL_API_KEY?: string;
+  CFMAIL_WEBHOOK_SECRET?: string;
 };
 
 export type Stmt = { sql: string; params: unknown[] };

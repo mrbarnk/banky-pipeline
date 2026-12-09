@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { readFileSync } from 'node:fs';
-import app from '../worker/index';
+import { app } from '../worker/index';
 import { createD1 } from './d1shim';
 import { addBusinessDays, bankHolidays } from '../shared/dates';
 
@@ -284,5 +284,120 @@ describe('outreach and replies', () => {
     const exp = (await call('GET', '/api/prospects/UK-001/export')).json;
     expect(exp.prospect.company_name).toBe('RiverHomes');
     expect(exp.research.find((r: any) => r.id === 'UK-001-R02').source_url).toMatch(/agentextra/);
+  });
+});
+
+describe('cf-mail: one-click send and reply capture', () => {
+  type Sent = { url: string; auth: string | null; idem: string | null; body: any };
+  const setup = (opts: { list?: any[]; full?: Record<string, any>; fail?: boolean } = {}) => {
+    const sent: Sent[] = [];
+    let n = 0;
+    const CFMAIL = {
+      fetch: async (req: Request) => {
+        const url = new URL(req.url);
+        const body = req.method === 'POST' ? await req.json() : null;
+        sent.push({ url: url.pathname + url.search, auth: req.headers.get('authorization'), idem: req.headers.get('idempotency-key'), body });
+        if (url.pathname === '/api/v1/send') {
+          if (opts.fail) return Response.json({ error: 'provider rejected' }, { status: 502 });
+          n++;
+          return Response.json({ ok: true, id: `prov-${n}`, messageId: `<m${n}@usebanky.app>` }, { status: 201 });
+        }
+        if (url.pathname === '/api/v1/messages') return Response.json({ messages: opts.list ?? [], hasMore: false });
+        const id = decodeURIComponent(url.pathname.split('/').pop()!);
+        return Response.json(opts.full?.[id] ?? {}, { status: opts.full?.[id] ? 200 : 404 });
+      },
+    };
+    const e = { ...env, CFMAIL, CFMAIL_API_KEY: 'test-key', CFMAIL_WEBHOOK_SECRET: 'whsec' };
+    return { sent, e };
+  };
+  const sign = async (raw: string, ts: number, secret = 'whsec') => {
+    const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+    const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${ts}.${raw}`));
+    return 'sha256=' + [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  };
+  const hook = async (e: any, payload: unknown, opts: { ts?: number; secret?: string } = {}) => {
+    const raw = JSON.stringify(payload);
+    const ts = opts.ts ?? Math.floor(Date.now() / 1000);
+    const res = await app.request('/api/webhooks/cfmail', { method: 'POST', body: raw, headers: { 'content-type': 'application/json', 'x-cfmail-timestamp': String(ts), 'x-cfmail-signature': await sign(raw, ts, opts.secret) } }, e);
+    return { status: res.status, json: (await res.json()) as any };
+  };
+
+  it('refuses to send when the API key is not configured', async () => {
+    await importFile(uk007);
+    const r = await call('POST', '/api/messages/UK-007-M01/send-email', {});
+    expect(r.status).toBe(400);
+    expect((await ws('UK-007')).messages.find((m: any) => m.id === 'UK-007-M01').status).toBe('draft');
+  });
+
+  it('sends a draft once, marks it sent, and threads the follow-up', async () => {
+    await importFile(uk007);
+    const { sent, e } = setup();
+    const r = await call('POST', '/api/messages/UK-007-M01/send-email', {}, e);
+    expect(r.status).toBe(200);
+    expect(sent[0].url).toBe('/api/v1/send');
+    expect(sent[0].auth).toBe('Bearer test-key');
+    expect(sent[0].idem).toBe('banky-UK-007-M01');
+    expect(JSON.stringify(sent[0].body.to)).toContain('rob@glp.co.uk');
+    expect(sent[0].body.text).toContain('Hi Rob');
+    expect(sent[0].body.html).toContain('<p>');
+    expect(sent[0].body.headers['List-Unsubscribe']).toMatch(/^<mailto:/);
+    const m = (await ws('UK-007')).messages.find((x: any) => x.id === 'UK-007-M01');
+    expect(m.status).toBe('sent');
+    expect(m.provider_id).toBe('prov-1');
+    // second click: already sent, nothing goes out
+    expect((await call('POST', '/api/messages/UK-007-M01/send-email', {}, e)).status).toBe(409);
+    expect(sent.filter((s) => s.url === '/api/v1/send')).toHaveLength(1);
+    // follow-up threads onto the first email
+    expect((await call('POST', '/api/messages/UK-007-M03/send-email', {}, e)).status).toBe(200);
+    expect(sent.at(-1)!.body.in_reply_to).toBe('<m1@usebanky.app>');
+    expect(sent.at(-1)!.body.references).toBe('<m1@usebanky.app>');
+  });
+
+  it('does not mark as sent when the provider rejects it, and never emails opted-out prospects', async () => {
+    await importFile(uk007);
+    const bad = setup({ fail: true });
+    const r = await call('POST', '/api/messages/UK-007-M01/send-email', {}, bad.e);
+    expect(r.status).toBe(502);
+    expect((await ws('UK-007')).messages.find((m: any) => m.id === 'UK-007-M01').status).toBe('draft');
+    await call('POST', '/api/prospects/UK-007/replies', { body: 'Please remove me', opt_out: true });
+    const ok = setup();
+    expect((await call('POST', '/api/messages/UK-007-M04/send-email', {}, ok.e)).status).toBe(409);
+    expect(ok.sent).toHaveLength(0);
+    // LinkedIn messages can't be emailed
+    expect((await call('POST', '/api/messages/UK-007-M02/send-email', {}, ok.e)).status).toBe(400);
+  });
+
+  it('records a signed webhook reply once, pauses follow-ups, rejects bad signatures', async () => {
+    await importFile(uk007);
+    const { e } = setup();
+    await call('POST', '/api/messages/UK-007-M01/send-email', {}, e);
+    const evt = { event: 'message.received', created_at: new Date().toISOString(), data: { id: 'in-1', message_id: '<r1@glp.co.uk>', in_reply_to: '<m1@usebanky.app>', replied_to_id: 'prov-1', from: { name: 'Rob Hill', email: 'rob@glp.co.uk' }, subject: 'Re: idea', text: "Sounds interesting — can you send the demo?", date: new Date().toISOString() } };
+    expect((await hook(e, evt, { secret: 'wrong' })).status).toBe(401);
+    expect((await hook(e, evt, { ts: Math.floor(Date.now() / 1000) - 600 })).status).toBe(401);
+    const r1 = await hook(e, evt);
+    expect(r1.json.result).toBe('recorded');
+    expect((await hook(e, evt)).json.result).toBe('duplicate');
+    const w = await ws('UK-007');
+    const replies = w.messages.filter((m: any) => m.direction === 'inbound');
+    expect(replies).toHaveLength(1);
+    expect(replies[0].body).toContain('send the demo');
+    expect(replies[0].reply_to_message_id).toBe('UK-007-M01');
+    expect(w.prospect.stage).toBe('replied');
+    expect(w.messages.find((m: any) => m.id === 'UK-007-M03').status).toBe('paused');
+    expect(w.tasks.some((t: any) => t.kind === 'respond_reply')).toBe(true);
+    // test events and unknown senders are ignored
+    expect((await hook(e, { event: 'test' })).json.ignored).toBe('test');
+    expect((await hook(e, { event: 'message.received', data: { id: 'in-2', from: { email: 'stranger@x.com' }, text: 'hi' } })).json.result).toBe('unmatched');
+  });
+
+  it('polls for replies as a fallback', async () => {
+    await importFile(uk007);
+    const date = new Date().toISOString();
+    const { e } = setup({ list: [{ id: 'in-9', replied_to_id: 'prov-1', date }], full: { 'in-9': { id: 'in-9', replied_to_id: 'prov-1', from: { email: 'rob@glp.co.uk' }, text: 'Yes please', date } } });
+    await call('POST', '/api/messages/UK-007-M01/send-email', {}, e);
+    const r = await call('POST', '/api/mail/sync', {}, e);
+    expect(r.json).toEqual({ checked: 1, recorded: 1 });
+    expect((await call('POST', '/api/mail/sync', {}, e)).json.recorded).toBe(0);
+    expect((await call('GET', '/api/settings', undefined, e)).json.mail_poll_since).toBe(date);
   });
 });

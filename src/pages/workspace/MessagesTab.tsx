@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { MessageSquareReply, PenLine, Send, History, Pencil, Ban, CheckCheck, StickyNote, Mail, Bot } from 'lucide-react';
-import { api, useAction } from '../../lib/api';
+import { MessageSquareReply, PenLine, Send, History, Pencil, Ban, CheckCheck, StickyNote, Mail, Bot, RefreshCw } from 'lucide-react';
+import { api, useMailStatus, useAction } from '../../lib/api';
 import { Badge, Button, CopyButton, Empty, Field, Input, Modal, Select, Textarea, cn, useConfirm, useRun, Section } from '../../components/ui';
 import { CHANNELS, REPLY_CLASSES } from '../../../shared/constants';
 import { fmtDate, humanize } from '../../lib/format';
@@ -159,6 +159,55 @@ function ReplyForm({ w, onDone }: { w: Workspace; onDone: () => void }) {
   );
 }
 
+function SendEmailModal({ m, onDone }: { m: Message; onDone: () => void }) {
+  const run = useRun();
+  const mail = useMailStatus();
+  const [to, setTo] = useState('');
+  const preview = useQuery({
+    queryKey: ['email-preview', m.id, to],
+    queryFn: () => api<{ to: string; subject: string; threaded: boolean }>(`/messages/${m.id}/email-preview${to ? `?to=${encodeURIComponent(to)}` : ''}`),
+    retry: false,
+  });
+  const send = useAction(() => api<{ to: string; duplicate: boolean }>(`/messages/${m.id}/send-email`, { body: to ? { to } : {} }));
+  const err = preview.error as Error | null;
+  return (
+    <div className="space-y-3 text-[13px]">
+      <div className="grid grid-cols-[4.5rem_1fr] gap-x-3 gap-y-1.5 rounded-md border border-line bg-surface p-3">
+        <span className="text-muted">From</span><span>{mail.data?.from ?? '…'}</span>
+        <span className="text-muted">To</span>
+        <span className="flex flex-wrap items-center gap-2">
+          <span className="font-medium break-all">{preview.data?.to ?? (to || '…')}</span>
+        </span>
+        <span className="text-muted">Subject</span><span className="font-medium">{preview.data?.subject ?? m.subject ?? '…'}</span>
+        {preview.data?.threaded && <><span /><span className="text-xs text-muted">Sent as a reply in the same thread as your first email.</span></>}
+      </div>
+      <div className="max-h-64 overflow-y-auto whitespace-pre-wrap rounded-md border border-line p-3 leading-relaxed">{m.body}</div>
+      <Field label="Send to a different address (optional)">
+        <Input type="email" placeholder="name@company.co.uk" defaultValue="" onBlur={(e) => setTo(e.target.value.trim())} />
+      </Field>
+      {err && <p className="rounded-md bg-red-50 p-2 text-red-700 dark:bg-red-950 dark:text-red-300">{err.message}</p>}
+      <p className="text-xs text-muted">It goes out from your usebanky.app mailbox straight away and is saved in its Sent folder. Follow-ups are then scheduled, and replies show up here automatically.</p>
+      <div className="flex justify-end gap-2 border-t border-line pt-3">
+        <Button onClick={onDone}>Cancel</Button>
+        <Button
+          variant="primary"
+          disabled={!preview.data || !!err}
+          loading={send.isPending}
+          onClick={async () => {
+            const r = await run(() => send.mutateAsync(undefined));
+            if (r) {
+              onDone();
+              run(async () => r, r.duplicate ? `Already sent to ${r.to} earlier — marked as sent` : `Sent to ${r.to}`);
+            }
+          }}
+        >
+          <Send className="size-4" />Send now
+        </Button>
+      </div>
+    </div>
+  );
+}
+
 function SentModal({ m, onDone }: { m: Message; onDone: () => void }) {
   const [at, setAt] = useState(nowLocal());
   const run = useRun();
@@ -194,7 +243,7 @@ function Revisions({ id }: { id: string }) {
   );
 }
 
-function Bubble({ m, w, onEdit, onSent, onRevisions }: { m: Message; w: Workspace; onEdit: () => void; onSent: () => void; onRevisions: () => void }) {
+function Bubble({ m, w, onEdit, onSent, onRevisions, onEmail }: { m: Message; w: Workspace; onEdit: () => void; onSent: () => void; onRevisions: () => void; onEmail?: () => void }) {
   const run = useRun();
   const confirm = useConfirm();
   const patch = useAction((body: any) => api(`/messages/${m.id}`, { method: 'PATCH', body }));
@@ -241,8 +290,11 @@ function Bubble({ m, w, onEdit, onSent, onRevisions }: { m: Message; w: Workspac
           </div>
         )}
         <div className="mt-2 flex flex-wrap items-center gap-1 border-t border-line/60 pt-2">
+          {canSend && isEmail && toEmail && onEmail && (
+            <Button size="sm" variant="primary" onClick={onEmail}><Send className="size-3.5" />Send email</Button>
+          )}
           {canSend && mailto && (
-            <a href={mailto} className="inline-flex h-7 items-center gap-1.5 rounded-md bg-accent px-2.5 text-xs font-medium text-white hover:opacity-90">
+            <a href={mailto} className={onEmail ? 'inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-xs text-muted hover:bg-surface-2 hover:text-fg' : 'inline-flex h-7 items-center gap-1.5 rounded-md bg-accent px-2.5 text-xs font-medium text-white hover:opacity-90'}>
               <Mail className="size-3.5" />Open in email app
             </a>
           )}
@@ -254,8 +306,8 @@ function Bubble({ m, w, onEdit, onSent, onRevisions }: { m: Message; w: Workspac
               {m.status === 'draft' && <Button size="sm" variant="ghost" onClick={() => run(() => patch.mutateAsync({ status: 'ready' }), 'Marked ready to send')}>Mark ready</Button>}
               {m.status === 'paused' && <Button size="sm" variant="ghost" onClick={() => run(() => patch.mutateAsync({ status: 'draft' }), 'Resumed as draft')}>Resume</Button>}
               {m.direction === 'outbound' && !['cancelled', 'superseded'].includes(m.status) && (
-                <Button size="sm" variant="ghost" className="text-accent" onClick={onSent} disabled={!!w.prospect.opted_out || !!contact?.do_not_contact}>
-                  <Send className="size-3.5" />Mark as sent
+                <Button size="sm" variant="ghost" className={onEmail && isEmail && toEmail ? '' : 'text-accent'} onClick={onSent} disabled={!!w.prospect.opted_out || !!contact?.do_not_contact}>
+                  <CheckCheck className="size-3.5" />{onEmail && isEmail && toEmail ? 'I sent it myself' : 'Mark as sent'}
                 </Button>
               )}
               {!['cancelled', 'superseded'].includes(m.status) && (
@@ -274,7 +326,11 @@ function Bubble({ m, w, onEdit, onSent, onRevisions }: { m: Message; w: Workspac
 }
 
 export function MessagesTab({ w }: { w: Workspace }) {
-  const [modal, setModal] = useState<null | { kind: 'new' | 'note' | 'reply' | 'edit' | 'sent' | 'rev'; m?: Message }>(null);
+  const [modal, setModal] = useState<null | { kind: 'new' | 'note' | 'reply' | 'edit' | 'sent' | 'rev' | 'email'; m?: Message }>(null);
+  const mail = useMailStatus();
+  const run = useRun();
+  const sync = useAction(() => api<{ checked: number; recorded: number }>('/mail/sync', { method: 'POST' }));
+  const emailFor = (m: Message) => (mail.data?.enabled ? () => setModal({ kind: 'email', m }) : undefined);
   const [showClosed, setShowClosed] = useState(false);
   const history = w.messages.filter((m) => ['sent', 'received'].includes(m.status)).sort((a, b) => String(a.sent_at).localeCompare(String(b.sent_at)));
   const queue = w.messages.filter((m) => ['draft', 'ready', 'paused'].includes(m.status)).sort((a, b) => (a.scheduled_date ?? '9') < (b.scheduled_date ?? '9') ? -1 : 1);
@@ -287,7 +343,22 @@ export function MessagesTab({ w }: { w: Workspace }) {
         <Button onClick={() => setModal({ kind: 'new' })}><PenLine className="size-4" />New draft</Button>
         <Button onClick={() => setModal({ kind: 'note' })}><StickyNote className="size-4" />Log call or meeting</Button>
         {w.prospect.opted_out ? <Badge tone="red">Opted out — outreach disabled</Badge> : null}
-        <span className="ml-auto text-xs text-muted">Nothing is sent from here. Open it in your email app (or copy it), send it yourself, then press “Mark as sent”.</span>
+        {mail.data?.enabled && (
+          <Button
+            loading={sync.isPending}
+            onClick={async () => {
+              const r = await run(() => sync.mutateAsync(undefined));
+              if (r) run(async () => r, r.recorded ? `${r.recorded} new repl${r.recorded === 1 ? 'y' : 'ies'} added` : 'No new replies');
+            }}
+          >
+            <RefreshCw className="size-4" />Check for replies
+          </Button>
+        )}
+        <span className="ml-auto text-xs text-muted">
+          {mail.data?.enabled
+            ? 'Emails only go out when you press “Send email”. Replies to them appear here automatically.'
+            : 'Nothing is sent from here. Open it in your email app (or copy it), send it yourself, then press “Mark as sent”.'}
+        </span>
       </div>
 
       <Section title="Conversation" count={history.length}>
@@ -307,7 +378,7 @@ export function MessagesTab({ w }: { w: Workspace }) {
               <Button size="sm" onClick={() => setModal({ kind: 'new' })}><PenLine className="size-3.5" />Write one myself</Button>
             </div>
           </div>
-        ) : <div className="space-y-3">{queue.map((m) => <Bubble key={m.id} m={m} w={w} onEdit={() => setModal({ kind: 'edit', m })} onSent={() => setModal({ kind: 'sent', m })} onRevisions={() => setModal({ kind: 'rev', m })} />)}</div>}
+        ) : <div className="space-y-3">{queue.map((m) => <Bubble key={m.id} m={m} w={w} onEdit={() => setModal({ kind: 'edit', m })} onSent={() => setModal({ kind: 'sent', m })} onRevisions={() => setModal({ kind: 'rev', m })} onEmail={emailFor(m)} />)}</div>}
       </Section>
 
       {closed.length > 0 && (
@@ -322,6 +393,7 @@ export function MessagesTab({ w }: { w: Workspace }) {
       <Modal open={modal?.kind === 'note'} onClose={close} title="Log call or meeting" wide>{modal?.kind === 'note' && <MessageForm w={w} initial={{ direction: 'internal', type: 'call_summary', channel: 'phone' }} onDone={close} />}</Modal>
       <Modal open={modal?.kind === 'edit'} onClose={close} title="Edit message" wide>{modal?.kind === 'edit' && modal.m && <MessageForm w={w} initial={modal.m} onDone={close} />}</Modal>
       <Modal open={modal?.kind === 'sent'} onClose={close} title="Mark as sent">{modal?.kind === 'sent' && modal.m && <SentModal m={modal.m} onDone={close} />}</Modal>
+      <Modal open={modal?.kind === 'email'} onClose={close} title="Send email" wide>{modal?.kind === 'email' && modal.m && <SendEmailModal m={modal.m} onDone={close} />}</Modal>
       <Modal open={modal?.kind === 'rev'} onClose={close} title="Revision history">{modal?.kind === 'rev' && modal.m && <Revisions id={modal.m.id} />}</Modal>
     </div>
   );

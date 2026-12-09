@@ -17,7 +17,9 @@ import { WorkspacePage } from './pages/workspace/Workspace';
 
 function App() {
   const { data } = useSettings();
-  useEffect(() => data && setDisplayTz(data.display_timezone), [data]);
+  useEffect(() => {
+    if (data) setDisplayTz(data.display_timezone);
+  }, [data]);
   return (
     <Routes>
       <Route element={<Layout />}>
