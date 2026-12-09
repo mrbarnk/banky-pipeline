@@ -28,9 +28,19 @@ npm run deploy:embedded
 
 It uses `wrangler.embedded.jsonc`; keep its `d1_databases` and `vars` in sync with `wrangler.jsonc`.
 
-At this point the page loads, but every API call returns **401**. That is deliberate: the API refuses all requests until Cloudflare Access is configured.
+At this point the page loads, but every API call returns **401**. That is deliberate: the API refuses all requests until a sign-in method is set up (step 3).
 
-## 3. Protect it with Cloudflare Access
+## 3. Sign-in: password (simplest)
+
+```bash
+npx wrangler secret put APP_PASSWORD
+```
+
+Type a long password. Reload the site, and it shows a sign-in screen. A successful sign-in sets a signed, HttpOnly cookie that lasts 30 days. Changing the password signs out every device. Wrong passwords are slowed down, so use a long one.
+
+If you later set up Cloudflare Access (below), Access takes over and the password is ignored.
+
+## 3b. Sign-in: Cloudflare Access (optional, stronger)
 
 1. Cloudflare dashboard → **Zero Trust** (set up a team name if asked; the free plan covers up to 50 users).
 2. **Access → Applications → Add an application → Self-hosted.**

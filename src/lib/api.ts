@@ -7,6 +7,8 @@ export class ApiError extends Error {
   }
 }
 
+export const UNAUTH_EVENT = 'banky:unauthorised';
+
 export async function api<T = any>(path: string, opts: { method?: string; body?: unknown } = {}): Promise<T> {
   const res = await fetch(`/api${path}`, {
     method: opts.method ?? (opts.body !== undefined ? 'POST' : 'GET'),
@@ -21,7 +23,10 @@ export async function api<T = any>(path: string, opts: { method?: string; body?:
   } catch {
     /* non-JSON (e.g. Access login page) */
   }
-  if (res.status === 401) throw new ApiError('Your session has expired. Reload the page to sign in again.', 401);
+  if (res.status === 401) {
+    window.dispatchEvent(new Event(UNAUTH_EVENT));
+    throw new ApiError('You have been signed out. Sign in again to continue.', 401);
+  }
   if (!res.ok) throw new ApiError(json?.error ?? `Request failed (${res.status})`, res.status, json?.details);
   return json as T;
 }

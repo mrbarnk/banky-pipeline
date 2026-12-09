@@ -21,11 +21,56 @@ async function getKeys(team: string): Promise<Jwk[]> {
 
 export type AuthResult = { ok: true; email: string } | { ok: false; reason: string };
 
+// ---- Password login (used when Cloudflare Access is not set up) ----
+// Session cookie = "<expiry>.<HMAC(expiry)>", keyed by the password, so changing the password logs everyone out.
+export const SESSION_COOKIE = 'bp_session';
+const SESSION_DAYS = 30;
+const enc = new TextEncoder();
+const b64url = (b: ArrayBuffer) => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const hmac = async (secret: string, msg: string) => {
+  const key = await crypto.subtle.importKey('raw', enc.encode('banky-session:' + secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  return b64url(await crypto.subtle.sign('HMAC', key, enc.encode(msg)));
+};
+const safeEqual = (a: string, b: string) => {
+  if (a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+};
+const readCookie = (req: Request, name: string) =>
+  (req.headers.get('cookie') ?? '').split(';').map((s) => s.trim()).find((s) => s.startsWith(name + '='))?.slice(name.length + 1);
+
+export async function checkPassword(env: Env, given: string): Promise<boolean> {
+  if (!env.APP_PASSWORD) return false;
+  // Compare HMACs so the comparison time does not depend on the password.
+  return safeEqual(await hmac(env.APP_PASSWORD, 'pw:' + given), await hmac(env.APP_PASSWORD, 'pw:' + env.APP_PASSWORD));
+}
+
+export async function sessionCookie(env: Env, secure: boolean): Promise<string> {
+  const exp = Math.floor(Date.now() / 1000) + SESSION_DAYS * 86400;
+  const value = `${exp}.${await hmac(env.APP_PASSWORD!, String(exp))}`;
+  return `${SESSION_COOKIE}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${SESSION_DAYS * 86400}${secure ? '; Secure' : ''}`;
+}
+export const clearCookie = (secure: boolean) => `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0${secure ? '; Secure' : ''}`;
+
+async function checkSession(req: Request, env: Env): Promise<boolean> {
+  const v = readCookie(req, SESSION_COOKIE);
+  if (!v || !env.APP_PASSWORD) return false;
+  const [exp, sig] = v.split('.');
+  if (!exp || !sig || !/^\d+$/.test(exp) || Number(exp) < Date.now() / 1000) return false;
+  return safeEqual(sig, await hmac(env.APP_PASSWORD, exp));
+}
+
+export const authMode = (env: Env) => (env.ACCESS_AUD && env.ACCESS_TEAM_DOMAIN ? 'access' : env.APP_PASSWORD ? 'password' : 'none');
+
 export async function authenticate(req: Request, env: Env): Promise<AuthResult> {
-  if (env.DEV_AUTH_BYPASS === 'true' && !env.ACCESS_AUD) return { ok: true, email: 'local-dev' };
+  if (env.DEV_AUTH_BYPASS === 'true' && !env.ACCESS_AUD && !env.APP_PASSWORD) return { ok: true, email: 'local-dev' };
 
   const team = env.ACCESS_TEAM_DOMAIN?.replace(/^https?:\/\//, '').replace(/\/$/, '');
-  if (!team || !env.ACCESS_AUD) return { ok: false, reason: 'Cloudflare Access is not configured on this Worker' };
+  if (!team || !env.ACCESS_AUD) {
+    if (env.APP_PASSWORD) return (await checkSession(req, env)) ? { ok: true, email: 'owner' } : { ok: false, reason: 'Not signed in' };
+    return { ok: false, reason: 'No login method is configured on this Worker' };
+  }
 
   const token = req.headers.get('cf-access-jwt-assertion');
   if (!token) return { ok: false, reason: 'Missing Access token' };

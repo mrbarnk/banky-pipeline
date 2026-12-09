@@ -7,6 +7,7 @@ import { queryClient, useSettings } from './lib/api';
 import { setDisplayTz } from './lib/format';
 import { FeedbackProvider } from './components/ui';
 import { Layout } from './components/Layout';
+import { AuthGate } from './components/AuthGate';
 import { TodayPage } from './pages/Today';
 import { ProspectsPage } from './pages/Prospects';
 import { PipelinePage } from './pages/Pipeline';
@@ -36,9 +37,11 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <FeedbackProvider>
-        <BrowserRouter>
-          <App />
-        </BrowserRouter>
+        <AuthGate>
+          <BrowserRouter>
+            <App />
+          </BrowserRouter>
+        </AuthGate>
       </FeedbackProvider>
     </QueryClientProvider>
   </StrictMode>,

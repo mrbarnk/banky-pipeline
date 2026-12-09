@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Sun, Building2, KanbanSquare, ArrowLeftRight, Settings, Search, PanelLeftClose, PanelLeft, Moon, Menu } from 'lucide-react';
+import { Sun, Building2, KanbanSquare, ArrowLeftRight, Settings, Search, PanelLeftClose, PanelLeft, Moon, Menu, LogOut } from 'lucide-react';
 import { api } from '../lib/api';
 import { cn } from './ui';
 
@@ -82,6 +82,12 @@ export function Layout() {
     localStorage.setItem('theme', d ? 'dark' : 'light');
   };
 
+  const { data: authMode } = useQuery({ queryKey: ['auth-mode'], queryFn: () => fetch('/api/auth').then((r) => r.json()).then((j) => j.mode as string), staleTime: Infinity });
+  const signOut = async () => {
+    await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
+    location.reload();
+  };
+
   const sidebar = (
     <div className="flex h-full flex-col gap-3 p-3">
       <div className="flex items-center gap-2 px-1">
@@ -112,6 +118,12 @@ export function Layout() {
           {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
           {!collapsed && (dark ? 'Light mode' : 'Dark mode')}
         </button>
+        {authMode === 'password' && (
+          <button onClick={signOut} className="flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-[13px] text-muted hover:bg-surface-2 hover:text-fg">
+            <LogOut className="size-4" />
+            {!collapsed && 'Sign out'}
+          </button>
+        )}
       </div>
     </div>
   );

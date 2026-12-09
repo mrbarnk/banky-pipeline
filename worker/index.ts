@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
-import { authenticate } from './auth';
+import { authenticate, authMode, checkPassword, sessionCookie, clearCookie } from './auth';
 import { batch, HttpError, type Env } from './db';
 import { planImport } from './importer';
 import * as svc from './services';
@@ -16,7 +16,26 @@ app.onError((err, c) => {
   return c.json({ error: 'Something went wrong on the server' }, 500);
 });
 
-// Every API route requires a verified Cloudflare Access identity.
+// Login endpoints (the only API routes reachable without being signed in).
+const isSecure = (url: string) => url.startsWith('https://');
+app.get('/api/auth', (c) => c.json({ mode: authMode(c.env) }, 200, { 'Cache-Control': 'no-store' }));
+app.post('/api/login', async (c) => {
+  if (authMode(c.env) !== 'password') return c.json({ error: 'Password login is not enabled' }, 400);
+  const body = (await c.req.json().catch(() => ({}))) as { password?: unknown };
+  const ok = typeof body.password === 'string' && body.password.length <= 200 && (await checkPassword(c.env, body.password));
+  if (!ok) {
+    await new Promise((r) => setTimeout(r, 1000)); // slow down guessing
+    return c.json({ error: 'Wrong password' }, 401);
+  }
+  c.header('Set-Cookie', await sessionCookie(c.env, isSecure(c.req.url)));
+  return c.json({ ok: true });
+});
+app.post('/api/logout', (c) => {
+  c.header('Set-Cookie', clearCookie(isSecure(c.req.url)));
+  return c.json({ ok: true });
+});
+
+// Every other API route requires a signed-in user (Cloudflare Access, or the password session).
 app.use('/api/*', async (c, next) => {
   const r = await authenticate(c.req.raw, c.env);
   if (!r.ok) return c.json({ error: 'Unauthorised', reason: r.reason }, 401);

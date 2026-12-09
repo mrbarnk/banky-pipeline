@@ -48,6 +48,29 @@ describe('access control', () => {
   });
 });
 
+describe('password login', () => {
+  const pw = 'correct horse battery staple';
+  const req = (path: string, init: RequestInit, e: any) => app.request(path, { ...init, headers: { 'content-type': 'application/json', ...(init.headers ?? {}) } }, e);
+  it('rejects without a session, accepts the right password and keeps the session', async () => {
+    const e = { DB: db, APP_PASSWORD: pw, DEV_AUTH_BYPASS: 'true' }; // bypass must not apply once a password is set
+    expect((await req('https://x/api/prospects', { method: 'GET' }, e)).status).toBe(401);
+    expect(await (await req('https://x/api/auth', { method: 'GET' }, e)).json()).toEqual({ mode: 'password' });
+    expect((await req('https://x/api/login', { method: 'POST', body: JSON.stringify({ password: 'nope' }) }, e)).status).toBe(401);
+    const ok = await req('https://x/api/login', { method: 'POST', body: JSON.stringify({ password: pw }) }, e);
+    expect(ok.status).toBe(200);
+    const cookie = ok.headers.get('set-cookie')!;
+    expect(cookie).toMatch(/HttpOnly/);
+    expect(cookie).toMatch(/Secure/);
+    const session = cookie.split(';')[0];
+    expect((await req('https://x/api/prospects', { method: 'GET', headers: { cookie: session } }, e)).status).toBe(200);
+    // tampered or signed with another password → rejected
+    const [name, val] = session.split('=');
+    const [exp, sig] = val.split('.');
+    expect((await req('https://x/api/prospects', { method: 'GET', headers: { cookie: `${name}=${Number(exp) + 999}.${sig}` } }, e)).status).toBe(401);
+    expect((await req('https://x/api/prospects', { method: 'GET', headers: { cookie: session } }, { ...e, APP_PASSWORD: 'changed' })).status).toBe(401);
+  }, 10000);
+});
+
 describe('seed and prospects', () => {
   it('has RiverHomes and the job lead, with the right next action', async () => {
     const list = (await call('GET', '/api/prospects')).json;

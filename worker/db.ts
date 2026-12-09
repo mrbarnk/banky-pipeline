@@ -7,6 +7,8 @@ export type Env = {
   ACCESS_AUD?: string;
   ALLOWED_EMAILS?: string;
   DEV_AUTH_BYPASS?: string;
+  /** Secret (wrangler secret put APP_PASSWORD): enables password login when Access is not used. */
+  APP_PASSWORD?: string;
 };
 
 export type Stmt = { sql: string; params: unknown[] };
