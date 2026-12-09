@@ -3,6 +3,7 @@
 import { first, hydrate, stmt, batch, now, HttpError, type Env } from './db';
 import * as svc from './services';
 import type { Message } from '../shared/types';
+import { shortSubject } from '../shared/logic';
 
 const DEFAULT_BASE = 'https://cf-mail.bankole-b6b.workers.dev';
 const EMAIL_RE = /^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/;
@@ -100,7 +101,7 @@ export async function prepare(env: Env, id: string, toOverride?: string) {
       m.prospect_id,
     );
   }
-  const subject = m.subject?.trim() || (thread?.subject ? (/^re:/i.test(thread.subject) ? thread.subject : `Re: ${thread.subject}`) : '');
+  const subject = shortSubject(m.subject) || (thread?.subject ? (/^re:/i.test(thread.subject) ? thread.subject : `Re: ${thread.subject}`) : '');
   if (!subject) throw new HttpError(400, 'Add a subject line before sending.');
   return { m, p, contact, to, subject, thread };
 }

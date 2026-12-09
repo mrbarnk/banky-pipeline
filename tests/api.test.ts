@@ -401,3 +401,13 @@ describe('cf-mail: one-click send and reply capture', () => {
     expect((await call('GET', '/api/settings', undefined, e)).json.mail_poll_since).toBe(date);
   });
 });
+
+describe('short subjects', () => {
+  it('keeps only the part before a dash', async () => {
+    const { shortSubject } = await import('../shared/logic');
+    expect(shortSubject('An idea for Kings & Co Lettings — Kings Two-Branch Landlord Desk')).toBe('An idea for Kings & Co Lettings');
+    expect(shortSubject('Quick question – two branches')).toBe('Quick question');
+    expect(shortSubject('Follow-up on tenant enquiries')).toBe('Follow-up on tenant enquiries');
+    expect(shortSubject('— only after')).toBe('— only after');
+  });
+});

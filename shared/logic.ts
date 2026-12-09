@@ -67,3 +67,10 @@ export function normaliseDomain(url: string | null | undefined): string | null {
     return null;
   }
 }
+
+/** Email subjects are kept short: anything after a dash separator ("Idea for X — Product name") is dropped. */
+export const shortSubject = (s: string | null | undefined): string => {
+  const t = String(s ?? '').trim();
+  const first = t.split(/\s+[—–]\s+|\s*[—–]\s*/)[0].trim();
+  return first || t;
+};
