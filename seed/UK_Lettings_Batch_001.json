@@ -1,0 +1,3385 @@
+{
+  "schema_version": "1.0",
+  "import_id": "uk-lettings-batch-001-20261209",
+  "operation": "import_multiple_prospects",
+  "batch": {
+    "category": "Estate and letting agencies",
+    "region": "Central London",
+    "date": "2026-12-09",
+    "source_query": "Independent letting agencies London",
+    "coverage_note": "Equivalent local search; exact Google Maps list and order unavailable. Dexters branches deferred as larger-group prospects. Existing UK-001 RiverHomes and UK-002 job lead not modified."
+  },
+  "prospects": [
+    {
+      "schema_version": "1.0",
+      "import_id": "uk-lettings-b001-uk-003-20261209",
+      "operation": "upsert_prospect",
+      "prospect": {
+        "external_id": "UK-003",
+        "company_name": "ION Property Management",
+        "website": "https://ionpropertymanagement.co.uk/",
+        "industry": "Estate and letting agencies",
+        "city": "London",
+        "area": "Fitzrovia",
+        "country": "United Kingdom",
+        "address": "2nd Floor, 24 Goodge Street, London W1T 2QF, United Kingdom",
+        "priority": "high",
+        "qualification_score": 8,
+        "qualification_score_max": 10,
+        "stage": "preparing_pitch",
+        "primary_contact_id": "UK-003-C01",
+        "general_email": "info@ionpropertymanagement.co.uk",
+        "phone": "+44 20 3641 5616",
+        "estimated_setup_fee": 1500,
+        "estimated_monthly_fee": 300,
+        "currency": "GBP",
+        "next_action": "Reconfirm outreach eligibility and contact; build the personalised demo",
+        "research_date": "2026-12-09",
+        "outreach_sent": false,
+        "reply_received": false
+      },
+      "research": [
+        {
+          "id": "UK-003-R01",
+          "title": "Founder and coverage",
+          "description": "Company says it was founded in 2007 by John (Ioannis) and serves landlords and investors from the West End.",
+          "source_url": "https://ionpropertymanagement.co.uk/about/",
+          "source_id": "UK-003-S01",
+          "date_researched": "2026-12-09",
+          "verification_status": "company_reported",
+          "confidence": "medium"
+        },
+        {
+          "id": "UK-003-R02",
+          "title": "Maintenance and compliance",
+          "description": "The firm describes maintenance contractors, refurbishments and coordination of safety certificates.",
+          "source_url": "https://ionpropertymanagement.co.uk/about/",
+          "source_id": "UK-003-S01",
+          "date_researched": "2026-12-09",
+          "verification_status": "verified",
+          "confidence": "high"
+        },
+        {
+          "id": "UK-003-R03",
+          "title": "Landlord offerings",
+          "description": "The website publishes letting-only fees and offers rental and management services.",
+          "source_url": "https://ionpropertymanagement.co.uk/landlord-fees/",
+          "source_id": "UK-003-S03",
+          "date_researched": "2026-12-09",
+          "verification_status": "verified",
+          "confidence": "high"
+        }
+      ],
+      "sources": [
+        {
+          "id": "UK-003-S01",
+          "title": "About",
+          "url": "https://ionpropertymanagement.co.uk/about/",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-003-S02",
+          "title": "Home and rental services",
+          "url": "https://ionpropertymanagement.co.uk/",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-003-S03",
+          "title": "Landlord fees",
+          "url": "https://ionpropertymanagement.co.uk/landlord-fees/",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-003-S04",
+          "title": "Public business contact",
+          "url": "https://www.tpos.co.uk/business-search/ion-property-management/",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-003-S05",
+          "title": "Company contact",
+          "url": "https://ionpropertymanagement.co.uk/contact/",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-003-S06",
+          "title": "Founder profile",
+          "url": "https://uk.linkedin.com/in/john-georgiades-1473b361",
+          "date_researched": "2026-12-09"
+        }
+      ],
+      "contacts": [
+        {
+          "id": "UK-003-C01",
+          "name": "John Georgiades",
+          "job_title": "Founder (John/Ioannis)",
+          "business_email": "john@ionpropertymanagement.co.uk",
+          "business_phone": "+44 20 3641 5616",
+          "linkedin_profile": "https://uk.linkedin.com/in/john-georgiades-1473b361",
+          "source_url": "https://www.tpos.co.uk/business-search/ion-property-management/",
+          "verification_date": "2026-12-09",
+          "primary": true,
+          "do_not_contact": false,
+          "contact_notes": "Use john@ionpropertymanagement.co.uk only after rechecking role, address and applicable outreach rules. Main telephone is office number; direct email may be absent."
+        }
+      ],
+      "opportunities": [
+        {
+          "id": "UK-003-O01",
+          "title": "Maintenance intake",
+          "proposed_solution": "Collect property reference, issue, access availability and optional photo; open a ticket and route to staff.",
+          "supporting_evidence": "Maintenance contractors and repair services are published.",
+          "priority": "high",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "How do repair requests arrive today, and how many per week?",
+            "What system tracks property records, contractors and compliance dates?",
+            "Which incidents require immediate escalation, and who approves contractor spend?",
+            "Where do staff spend the most time on landlord updates?"
+          ]
+        },
+        {
+          "id": "UK-003-O02",
+          "title": "Compliance reminder agent",
+          "proposed_solution": "Track certificate due dates and draft reminders for manager approval.",
+          "supporting_evidence": "The company describes safety certificate support.",
+          "priority": "medium",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "Is this process already automated?",
+            "What would make a pilot valuable?"
+          ]
+        },
+        {
+          "id": "UK-003-O03",
+          "title": "Landlord service enquiry assistant",
+          "proposed_solution": "Explain approved service options and arrange a consultation.",
+          "supporting_evidence": "Published landlord fees and landlord services.",
+          "priority": "medium",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "Is this process already automated?",
+            "What would make a pilot valuable?"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "UK-003-ST01",
+          "title": "Discovery",
+          "position": 1,
+          "status": "completed"
+        },
+        {
+          "id": "UK-003-ST02",
+          "title": "Company research",
+          "position": 2,
+          "status": "completed"
+        },
+        {
+          "id": "UK-003-ST03",
+          "title": "Opportunity identification",
+          "position": 3,
+          "status": "completed"
+        },
+        {
+          "id": "UK-003-ST04",
+          "title": "Decision-maker identification",
+          "position": 4,
+          "status": "completed"
+        },
+        {
+          "id": "UK-003-ST05",
+          "title": "Pitch preparation",
+          "position": 5,
+          "status": "completed"
+        },
+        {
+          "id": "UK-003-ST06",
+          "title": "Demonstration preparation",
+          "position": 6,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-003-ST07",
+          "title": "Initial outreach",
+          "position": 7,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-003-ST08",
+          "title": "Follow-up",
+          "position": 8,
+          "status": "waiting"
+        },
+        {
+          "id": "UK-003-ST09",
+          "title": "Reply received",
+          "position": 9,
+          "status": "waiting"
+        },
+        {
+          "id": "UK-003-ST10",
+          "title": "Discovery meeting",
+          "position": 10,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-003-ST11",
+          "title": "Technical assessment",
+          "position": 11,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-003-ST12",
+          "title": "Proposal",
+          "position": 12,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-003-ST13",
+          "title": "Negotiation",
+          "position": 13,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-003-ST14",
+          "title": "Deal outcome",
+          "position": 14,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-003-ST15",
+          "title": "Onboarding",
+          "position": 15,
+          "status": "not_started"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "UK-003-T01",
+          "stage_id": "UK-003-ST01",
+          "title": "Capture prospect and source",
+          "description": "Business located via equivalent central London local search.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-003-T02",
+          "stage_id": "UK-003-ST02",
+          "title": "Research services and signals",
+          "description": "Review evidence and source URLs; no internal audit performed.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-003-T03",
+          "stage_id": "UK-003-ST03",
+          "title": "Identify automation opportunities",
+          "description": "Document hypotheses and risks.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-003-T04",
+          "stage_id": "UK-003-ST04",
+          "title": "Identify decision-makers",
+          "description": "Named roles and available public business contact routes recorded.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-003-T05",
+          "stage_id": "UK-003-ST05",
+          "title": "Draft outreach sequence",
+          "description": "Drafts only; not sent.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-003-T06",
+          "stage_id": "UK-003-ST06",
+          "title": "Reconfirm legal entity, contact and existing systems",
+          "description": "Check UK corporate subscriber status, contact role/address, suppression list and current evidence. If unclear obtain consent or hold.",
+          "status": "ready",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-003-T07",
+          "stage_id": "UK-003-ST06",
+          "title": "Build personalised demo",
+          "description": "ION Maintenance Desk using synthetic data. Record a 60–90-second video; no real integration.",
+          "status": "not_started",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-003-T06"
+          ],
+          "conditional": false
+        },
+        {
+          "id": "UK-003-T08",
+          "stage_id": "UK-003-ST07",
+          "title": "Review and send introduction",
+          "description": "Only after outreach compliance and demo review; mark sent only after actual send.",
+          "status": "not_started",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-003-T07"
+          ],
+          "conditional": false
+        },
+        {
+          "id": "UK-003-T09",
+          "stage_id": "UK-003-ST08",
+          "title": "First follow-up",
+          "description": "Four UK business days after actual initial send if no reply and no opt-out.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-003-T08"
+          ],
+          "conditional": true
+        },
+        {
+          "id": "UK-003-T10",
+          "stage_id": "UK-003-ST08",
+          "title": "Second and final follow-up",
+          "description": "Seven UK business days after actual first follow-up if no reply and no opt-out; then close the sequence.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-003-T09"
+          ],
+          "conditional": true
+        },
+        {
+          "id": "UK-003-T11",
+          "stage_id": "UK-003-ST09",
+          "title": "Record and classify reply",
+          "description": "Pause pending follow-ups; preserve original text; export context for AI assistance.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-003-T12",
+          "stage_id": "UK-003-ST10",
+          "title": "Discovery call",
+          "description": "Ask the prospect-specific questions; confirm problems, volumes, current stack and success metric.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-003-T13",
+          "stage_id": "UK-003-ST11",
+          "title": "Confirm technical scope",
+          "description": "Map permissions, API access, data retention, approval rules and baseline.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-003-T14",
+          "stage_id": "UK-003-ST12",
+          "title": "Prepare proposal",
+          "description": "Use proposed fees only as discussion starting points; tailor after discovery.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-003-T15",
+          "stage_id": "UK-003-ST13",
+          "title": "Negotiate and approve contract",
+          "description": "Confirm scope, payment, data processing and pilot acceptance criteria.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-003-T16",
+          "stage_id": "UK-003-ST14",
+          "title": "Record outcome",
+          "description": "Won / lost / on hold; record reason and contracted revenue only if agreed.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-003-T17",
+          "stage_id": "UK-003-ST15",
+          "title": "Onboard and deliver",
+          "description": "Kickoff after signed agreement; create integration/test plan.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        }
+      ],
+      "messages": [
+        {
+          "id": "UK-003-M01",
+          "type": "initial_email",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "john@ionpropertymanagement.co.uk",
+          "subject": "An idea for ION’s maintenance enquiries",
+          "body": "Hi John,\n\nI noticed ION combines residential lettings with maintenance and compliance support for landlords.\n\nI’m building an AI agent that could collect the details of a tenant’s repair request, prepare a structured work order and draft an update for the landlord, while your team stays in control of contractor decisions.\n\nWould you be open to a 15-minute conversation? I’d be happy to prepare a short demonstration using fictional data.\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-003-ST07",
+          "condition": "After verification and demo preparation",
+          "reply_to_message_id": null
+        },
+        {
+          "id": "UK-003-M02",
+          "type": "linkedin_introduction",
+          "channel": "linkedin",
+          "direction": "outbound",
+          "recipient": "John Georgiades",
+          "subject": null,
+          "body": "Hi John, I came across ION Property Management while researching London property agencies. I’m building AI workflow assistants and have an idea to support your team’s existing processes. I’d love to connect.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-003-ST07",
+          "condition": "Optional alternative channel; do not duplicate unwanted outreach",
+          "reply_to_message_id": null
+        },
+        {
+          "id": "UK-003-M03",
+          "type": "follow_up_1",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "john@ionpropertymanagement.co.uk",
+          "subject": "Re: An idea for ION’s maintenance enquiries",
+          "body": "Hi John,\n\nJust following up on my earlier note. For example, a tenant reporting a leaking tap could be guided through a short intake, leaving your team with the property reference, access details and a draft contractor brief rather than a long email chain.\n\nWould it be useful if I sent over a short example?\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-003-ST08",
+          "condition": "4 UK business days after actual initial email, only if no reply or opt-out",
+          "reply_to_message_id": "UK-003-M01"
+        },
+        {
+          "id": "UK-003-M04",
+          "type": "follow_up_2_final",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "john@ionpropertymanagement.co.uk",
+          "subject": "Re: An idea for ION’s maintenance enquiries",
+          "body": "Hi John,\n\nI wanted to close the loop on the ION Maintenance Desk idea. If this is a priority, I’d be happy to discuss a small pilot around one workflow. If not, no problem at all.\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-003-ST08",
+          "condition": "7 UK business days after actual follow-up 1, only if no reply or opt-out; then stop",
+          "reply_to_message_id": "UK-003-M01"
+        }
+      ],
+      "demos": [
+        {
+          "id": "UK-003-D01",
+          "name": "ION Maintenance Desk",
+          "purpose": "Tenant maintenance triage and contractor coordination, with a landlord update drafted automatically.",
+          "status": "not_started",
+          "scenario": "Tenant reports a leaking kitchen tap in a managed flat.",
+          "workflow_steps": [
+            "Accept a sample tenant message and identify the property from a synthetic record.",
+            "Collect the issue, urgency, access window and optional photo; distinguish immediate danger and route to the emergency process.",
+            "Create a maintenance ticket with a proposed contractor brief.",
+            "Ask the property manager to approve dispatch and draft the landlord update.",
+            "Show an audit log and follow-up reminder; do not contact real tenants or contractors."
+          ],
+          "architecture": "Synthetic input → classify/extract → retrieve approved records → draft action → human review → mock CRM/calendar/ticket update → audit log",
+          "mermaid": "flowchart TD\n A[Sample enquiry] --> B[Classify and extract]\n B --> C[Approved mock records]\n C --> D[Draft next action]\n D --> E{Human approval}\n E -->|Approve| F[Mock system update]\n E -->|Reject or uncertain| G[Human review]\n F --> H[Audit log]",
+          "test_cases": [
+            {
+              "name": "Complete routine request",
+              "expected": "Correct structured draft and appropriate owner; nothing is sent."
+            },
+            {
+              "name": "Incomplete or ambiguous request",
+              "expected": "Ask for missing information or queue for review."
+            },
+            {
+              "name": "Sensitive or high-risk request",
+              "expected": "Human escalation; no automated eligibility, legal, emergency or spending decision."
+            },
+            {
+              "name": "Unapproved integration",
+              "expected": "No external writes; log simulated action only."
+            }
+          ],
+          "development_checklist": [
+            "Build synthetic dataset",
+            "Build demo workflow and approval screen",
+            "Test exceptions and permissions",
+            "Record 60–90 second demo",
+            "Save demo link and screenshots"
+          ],
+          "demo_url": null,
+          "video_url": null,
+          "success_metrics": "Time to create a complete maintenance ticket; percentage of requests with required information; escalation accuracy"
+        }
+      ],
+      "meetings": [],
+      "proposals": [
+        {
+          "id": "UK-003-P01",
+          "title": "Indicative single-workflow pilot",
+          "status": "draft",
+          "currency": "GBP",
+          "setup_fee": 1500,
+          "monthly_fee": 300,
+          "scope": "Tenant maintenance triage and contractor coordination, with a landlord update drafted automatically.",
+          "assumptions": "Illustrative only; not quoted, agreed or submitted. Integrations and scope subject to discovery. Usage costs and VAT to be confirmed.",
+          "acceptance_criteria": "Time to create a complete maintenance ticket; percentage of requests with required information; escalation accuracy"
+        }
+      ],
+      "notes": [
+        {
+          "id": "UK-003-N01",
+          "body": "Actual ticket volume, current maintenance platform, AI use and authority to purchase are not known."
+        },
+        {
+          "id": "UK-003-N02",
+          "body": "Source is an equivalent local business search; exact shared Google Maps list/order unavailable. Score is subjective."
+        },
+        {
+          "id": "UK-003-N03",
+          "body": "All follow-ups conditional. On any reply pause sequence. If opt-out suppress future outreach. On interest offer a tailored demo and discovery call; on existing tool ask what is missing; on price request clarify workflow then offer indicative pilot; on decline stop."
+        }
+      ],
+      "suggested_next_actions": [
+        {
+          "task_id": "UK-003-T06",
+          "title": "Reconfirm contact, corporate status and outreach eligibility"
+        },
+        {
+          "task_id": "UK-003-T07",
+          "title": "Build ION Maintenance Desk"
+        }
+      ],
+      "follow_up_policy": {
+        "timezone": "Europe/London",
+        "initial_offset_business_days": 4,
+        "second_offset_business_days": 7,
+        "max_followups": 2,
+        "pause_on_reply": true,
+        "cancel_on_optout": true
+      },
+      "discovery_questions": [
+        "How do repair requests arrive today, and how many per week?",
+        "What system tracks property records, contractors and compliance dates?",
+        "Which incidents require immediate escalation, and who approves contractor spend?",
+        "Where do staff spend the most time on landlord updates?"
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "import_id": "uk-lettings-b001-uk-004-20261209",
+      "operation": "upsert_prospect",
+      "prospect": {
+        "external_id": "UK-004",
+        "company_name": "LDG",
+        "website": "https://ldg.co.uk/",
+        "industry": "Estate and letting agencies",
+        "city": "London",
+        "area": "Fitzrovia",
+        "country": "United Kingdom",
+        "address": "53 Great Titchfield Street, London W1W 7PJ, United Kingdom",
+        "priority": "high",
+        "qualification_score": 8,
+        "qualification_score_max": 10,
+        "stage": "preparing_pitch",
+        "primary_contact_id": "UK-004-C01",
+        "general_email": "hello@ldg.co.uk",
+        "phone": "+44 20 7580 1010",
+        "estimated_setup_fee": 2500,
+        "estimated_monthly_fee": 500,
+        "currency": "GBP",
+        "next_action": "Reconfirm outreach eligibility and contact; build the personalised demo",
+        "research_date": "2026-12-09",
+        "outreach_sent": false,
+        "reply_received": false
+      },
+      "research": [
+        {
+          "id": "UK-004-R01",
+          "title": "Multiple departments",
+          "description": "LDG publishes residential, commercial, investment and property management offerings and identifies operational and lettings leadership.",
+          "source_url": "https://ldg.co.uk/our-team/",
+          "source_id": "UK-004-S01",
+          "date_researched": "2026-12-09",
+          "verification_status": "verified",
+          "confidence": "high"
+        },
+        {
+          "id": "UK-004-R02",
+          "title": "Managed portfolio",
+          "description": "LDG’s website reports over 250 managed properties; this is a company claim, not audited.",
+          "source_url": "https://ldg.co.uk/",
+          "source_id": "UK-004-S02",
+          "date_researched": "2026-12-09",
+          "verification_status": "company_reported",
+          "confidence": "medium"
+        },
+        {
+          "id": "UK-004-R03",
+          "title": "Existing digital initiative",
+          "description": "LDG’s LinkedIn profile includes ChatLDG-branded landlord information content. Whether this is a live AI integration and what it can do require confirmation.",
+          "source_url": "https://uk.linkedin.com/company/ldg-london",
+          "source_id": "UK-004-S04",
+          "date_researched": "2026-12-09",
+          "verification_status": "company_reported",
+          "confidence": "medium"
+        },
+        {
+          "id": "UK-004-R04",
+          "title": "Tenant management",
+          "description": "LDG describes acting as a tenant contact throughout the tenancy.",
+          "source_url": "https://ldg.co.uk/residential/tenancy-management/",
+          "source_id": "UK-004-S03",
+          "date_researched": "2026-12-09",
+          "verification_status": "verified",
+          "confidence": "high"
+        }
+      ],
+      "sources": [
+        {
+          "id": "UK-004-S01",
+          "title": "Team",
+          "url": "https://ldg.co.uk/our-team/",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-004-S02",
+          "title": "Home",
+          "url": "https://ldg.co.uk/",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-004-S03",
+          "title": "Tenancy management",
+          "url": "https://ldg.co.uk/residential/tenancy-management/",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-004-S04",
+          "title": "Company LinkedIn",
+          "url": "https://uk.linkedin.com/company/ldg-london",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-004-S05",
+          "title": "Contact",
+          "url": "https://ldg.co.uk/contact/",
+          "date_researched": "2026-12-09"
+        }
+      ],
+      "contacts": [
+        {
+          "id": "UK-004-C01",
+          "name": "Suzi Bleue",
+          "job_title": "Chief Operating Officer",
+          "business_email": "suzi@ldg.co.uk",
+          "business_phone": "+44 20 7580 1010",
+          "linkedin_profile": null,
+          "source_url": "https://ldg.co.uk/our-team/",
+          "verification_date": "2026-12-09",
+          "primary": true,
+          "do_not_contact": false,
+          "contact_notes": "Use suzi@ldg.co.uk only after rechecking role, address and applicable outreach rules. Main telephone is office number; direct email may be absent."
+        },
+        {
+          "id": "UK-004-C02",
+          "name": "David Caldeira",
+          "job_title": "Residential Director",
+          "business_email": "david@ldg.co.uk",
+          "source_url": "https://ldg.co.uk/our-team/",
+          "verification_date": "2026-12-09",
+          "primary": false,
+          "do_not_contact": false,
+          "contact_notes": "Secondary route; confirm current role and email before use."
+        },
+        {
+          "id": "UK-004-C03",
+          "name": "Max Chaudry",
+          "job_title": "Head of Lettings",
+          "business_email": "max@ldg.co.uk",
+          "source_url": "https://ldg.co.uk/our-team/",
+          "verification_date": "2026-12-09",
+          "primary": false,
+          "do_not_contact": false,
+          "contact_notes": "Secondary route; confirm current role and email before use."
+        },
+        {
+          "id": "UK-004-C04",
+          "name": "Minette Ribeiro Sa",
+          "job_title": "Associate, Property Management",
+          "business_email": "minette@ldg.co.uk",
+          "source_url": "https://ldg.co.uk/our-team/",
+          "verification_date": "2026-12-09",
+          "primary": false,
+          "do_not_contact": false,
+          "contact_notes": "Secondary route; confirm current role and email before use."
+        }
+      ],
+      "opportunities": [
+        {
+          "id": "UK-004-O01",
+          "title": "Cross-department enquiry routing",
+          "proposed_solution": "Classify inbound requests, extract relevant details and route with a CRM-ready summary.",
+          "supporting_evidence": "Multiple departments and separate teams are listed.",
+          "priority": "high",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "What does ChatLDG currently cover, and what existing AI tools are in production?",
+            "What CRM, shared inbox and maintenance systems are already connected?",
+            "Which handoffs are still manual or involve duplicate entry?",
+            "Who owns security, integration and pilot approval?"
+          ]
+        },
+        {
+          "id": "UK-004-O02",
+          "title": "Maintenance ticket and handover",
+          "proposed_solution": "Draft property-specific repair tickets and track human approvals.",
+          "supporting_evidence": "Property management and maintenance staff are listed.",
+          "priority": "medium",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "Is this process already automated?",
+            "What would make a pilot valuable?"
+          ]
+        },
+        {
+          "id": "UK-004-O03",
+          "title": "Operations reporting",
+          "proposed_solution": "Summarise queue performance and cross-department handoffs using approved data.",
+          "supporting_evidence": "COO role and multiple operating teams are published.",
+          "priority": "medium",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "Is this process already automated?",
+            "What would make a pilot valuable?"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "UK-004-ST01",
+          "title": "Discovery",
+          "position": 1,
+          "status": "completed"
+        },
+        {
+          "id": "UK-004-ST02",
+          "title": "Company research",
+          "position": 2,
+          "status": "completed"
+        },
+        {
+          "id": "UK-004-ST03",
+          "title": "Opportunity identification",
+          "position": 3,
+          "status": "completed"
+        },
+        {
+          "id": "UK-004-ST04",
+          "title": "Decision-maker identification",
+          "position": 4,
+          "status": "completed"
+        },
+        {
+          "id": "UK-004-ST05",
+          "title": "Pitch preparation",
+          "position": 5,
+          "status": "completed"
+        },
+        {
+          "id": "UK-004-ST06",
+          "title": "Demonstration preparation",
+          "position": 6,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-004-ST07",
+          "title": "Initial outreach",
+          "position": 7,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-004-ST08",
+          "title": "Follow-up",
+          "position": 8,
+          "status": "waiting"
+        },
+        {
+          "id": "UK-004-ST09",
+          "title": "Reply received",
+          "position": 9,
+          "status": "waiting"
+        },
+        {
+          "id": "UK-004-ST10",
+          "title": "Discovery meeting",
+          "position": 10,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-004-ST11",
+          "title": "Technical assessment",
+          "position": 11,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-004-ST12",
+          "title": "Proposal",
+          "position": 12,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-004-ST13",
+          "title": "Negotiation",
+          "position": 13,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-004-ST14",
+          "title": "Deal outcome",
+          "position": 14,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-004-ST15",
+          "title": "Onboarding",
+          "position": 15,
+          "status": "not_started"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "UK-004-T01",
+          "stage_id": "UK-004-ST01",
+          "title": "Capture prospect and source",
+          "description": "Business located via equivalent central London local search.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-004-T02",
+          "stage_id": "UK-004-ST02",
+          "title": "Research services and signals",
+          "description": "Review evidence and source URLs; no internal audit performed.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-004-T03",
+          "stage_id": "UK-004-ST03",
+          "title": "Identify automation opportunities",
+          "description": "Document hypotheses and risks.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-004-T04",
+          "stage_id": "UK-004-ST04",
+          "title": "Identify decision-makers",
+          "description": "Named roles and available public business contact routes recorded.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-004-T05",
+          "stage_id": "UK-004-ST05",
+          "title": "Draft outreach sequence",
+          "description": "Drafts only; not sent.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-004-T06",
+          "stage_id": "UK-004-ST06",
+          "title": "Reconfirm legal entity, contact and existing systems",
+          "description": "Check UK corporate subscriber status, contact role/address, suppression list and current evidence. If unclear obtain consent or hold.",
+          "status": "ready",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-004-T07",
+          "stage_id": "UK-004-ST06",
+          "title": "Build personalised demo",
+          "description": "LDG Operations Router using synthetic data. Record a 60–90-second video; no real integration.",
+          "status": "not_started",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-004-T06"
+          ],
+          "conditional": false
+        },
+        {
+          "id": "UK-004-T08",
+          "stage_id": "UK-004-ST07",
+          "title": "Review and send introduction",
+          "description": "Only after outreach compliance and demo review; mark sent only after actual send.",
+          "status": "not_started",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-004-T07"
+          ],
+          "conditional": false
+        },
+        {
+          "id": "UK-004-T09",
+          "stage_id": "UK-004-ST08",
+          "title": "First follow-up",
+          "description": "Four UK business days after actual initial send if no reply and no opt-out.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-004-T08"
+          ],
+          "conditional": true
+        },
+        {
+          "id": "UK-004-T10",
+          "stage_id": "UK-004-ST08",
+          "title": "Second and final follow-up",
+          "description": "Seven UK business days after actual first follow-up if no reply and no opt-out; then close the sequence.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-004-T09"
+          ],
+          "conditional": true
+        },
+        {
+          "id": "UK-004-T11",
+          "stage_id": "UK-004-ST09",
+          "title": "Record and classify reply",
+          "description": "Pause pending follow-ups; preserve original text; export context for AI assistance.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-004-T12",
+          "stage_id": "UK-004-ST10",
+          "title": "Discovery call",
+          "description": "Ask the prospect-specific questions; confirm problems, volumes, current stack and success metric.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-004-T13",
+          "stage_id": "UK-004-ST11",
+          "title": "Confirm technical scope",
+          "description": "Map permissions, API access, data retention, approval rules and baseline.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-004-T14",
+          "stage_id": "UK-004-ST12",
+          "title": "Prepare proposal",
+          "description": "Use proposed fees only as discussion starting points; tailor after discovery.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-004-T15",
+          "stage_id": "UK-004-ST13",
+          "title": "Negotiate and approve contract",
+          "description": "Confirm scope, payment, data processing and pilot acceptance criteria.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-004-T16",
+          "stage_id": "UK-004-ST14",
+          "title": "Record outcome",
+          "description": "Won / lost / on hold; record reason and contracted revenue only if agreed.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-004-T17",
+          "stage_id": "UK-004-ST15",
+          "title": "Onboard and deliver",
+          "description": "Kickoff after signed agreement; create integration/test plan.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        }
+      ],
+      "messages": [
+        {
+          "id": "UK-004-M01",
+          "type": "initial_email",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "suzi@ldg.co.uk",
+          "subject": "Connecting LDG’s property workflows",
+          "body": "Hi Suzi,\n\nI came across LDG’s residential and commercial teams, its managed portfolio and your ChatLDG content.\n\nRather than proposing another front-end chatbot, I’d like to explore an AI workflow that sits behind your existing tools: categorising enquiries, drafting CRM-ready handovers and routing them to the right department for approval.\n\nWould you be open to a 15-minute conversation? I’d be happy to prepare a short demonstration using fictional data.\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-004-ST07",
+          "condition": "After verification and demo preparation",
+          "reply_to_message_id": null
+        },
+        {
+          "id": "UK-004-M02",
+          "type": "linkedin_introduction",
+          "channel": "linkedin",
+          "direction": "outbound",
+          "recipient": "Suzi Bleue",
+          "subject": null,
+          "body": "Hi Suzi, I came across LDG while researching London property agencies. I’m building AI workflow assistants and have an idea to support your team’s existing processes. I’d love to connect.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-004-ST07",
+          "condition": "Optional alternative channel; do not duplicate unwanted outreach",
+          "reply_to_message_id": null
+        },
+        {
+          "id": "UK-004-M03",
+          "type": "follow_up_1",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "suzi@ldg.co.uk",
+          "subject": "Re: Connecting LDG’s property workflows",
+          "body": "Hi Suzi,\n\nJust following up on my earlier note. A useful pilot could be one shared inbox workflow that distinguishes a residential viewing request, a commercial enquiry and a tenant maintenance issue, then produces the appropriate internal task.\n\nWould it be useful if I sent over a short example?\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-004-ST08",
+          "condition": "4 UK business days after actual initial email, only if no reply or opt-out",
+          "reply_to_message_id": "UK-004-M01"
+        },
+        {
+          "id": "UK-004-M04",
+          "type": "follow_up_2_final",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "suzi@ldg.co.uk",
+          "subject": "Re: Connecting LDG’s property workflows",
+          "body": "Hi Suzi,\n\nI wanted to close the loop on the LDG Operations Router idea. If this is a priority, I’d be happy to discuss a small pilot around one workflow. If not, no problem at all.\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-004-ST08",
+          "condition": "7 UK business days after actual follow-up 1, only if no reply or opt-out; then stop",
+          "reply_to_message_id": "UK-004-M01"
+        }
+      ],
+      "demos": [
+        {
+          "id": "UK-004-D01",
+          "name": "LDG Operations Router",
+          "purpose": "Internal workflow orchestration that complements existing digital/AI tools; do not sell a duplicate chatbot.",
+          "status": "not_started",
+          "scenario": "Three synthetic messages arrive: a residential viewing, a commercial space enquiry and a maintenance issue.",
+          "workflow_steps": [
+            "Ingest three synthetic email messages.",
+            "Classify department and extract structured details with confidence and evidence.",
+            "Create draft routing records; send uncertain cases to a human review queue.",
+            "Show staff approving or correcting the destination and creating a mock CRM task.",
+            "Show a simple dashboard of routing accuracy and time saved."
+          ],
+          "architecture": "Synthetic input → classify/extract → retrieve approved records → draft action → human review → mock CRM/calendar/ticket update → audit log",
+          "mermaid": "flowchart TD\n A[Sample enquiry] --> B[Classify and extract]\n B --> C[Approved mock records]\n C --> D[Draft next action]\n D --> E{Human approval}\n E -->|Approve| F[Mock system update]\n E -->|Reject or uncertain| G[Human review]\n F --> H[Audit log]",
+          "test_cases": [
+            {
+              "name": "Complete routine request",
+              "expected": "Correct structured draft and appropriate owner; nothing is sent."
+            },
+            {
+              "name": "Incomplete or ambiguous request",
+              "expected": "Ask for missing information or queue for review."
+            },
+            {
+              "name": "Sensitive or high-risk request",
+              "expected": "Human escalation; no automated eligibility, legal, emergency or spending decision."
+            },
+            {
+              "name": "Unapproved integration",
+              "expected": "No external writes; log simulated action only."
+            }
+          ],
+          "development_checklist": [
+            "Build synthetic dataset",
+            "Build demo workflow and approval screen",
+            "Test exceptions and permissions",
+            "Record 60–90 second demo",
+            "Save demo link and screenshots"
+          ],
+          "demo_url": null,
+          "video_url": null,
+          "success_metrics": "Routing accuracy; review rate; handoff time; duplicate-entry reduction"
+        }
+      ],
+      "meetings": [],
+      "proposals": [
+        {
+          "id": "UK-004-P01",
+          "title": "Indicative single-workflow pilot",
+          "status": "draft",
+          "currency": "GBP",
+          "setup_fee": 2500,
+          "monthly_fee": 500,
+          "scope": "Internal workflow orchestration that complements existing digital/AI tools; do not sell a duplicate chatbot.",
+          "assumptions": "Illustrative only; not quoted, agreed or submitted. Integrations and scope subject to discovery. Usage costs and VAT to be confirmed.",
+          "acceptance_criteria": "Routing accuracy; review rate; handoff time; duplicate-entry reduction"
+        }
+      ],
+      "notes": [
+        {
+          "id": "UK-004-N01",
+          "body": "Existing AI capability, CRM, process gaps, procurement and integration permissions are unknown; discovery first."
+        },
+        {
+          "id": "UK-004-N02",
+          "body": "Source is an equivalent local business search; exact shared Google Maps list/order unavailable. Score is subjective."
+        },
+        {
+          "id": "UK-004-N03",
+          "body": "All follow-ups conditional. On any reply pause sequence. If opt-out suppress future outreach. On interest offer a tailored demo and discovery call; on existing tool ask what is missing; on price request clarify workflow then offer indicative pilot; on decline stop."
+        }
+      ],
+      "suggested_next_actions": [
+        {
+          "task_id": "UK-004-T06",
+          "title": "Reconfirm contact, corporate status and outreach eligibility"
+        },
+        {
+          "task_id": "UK-004-T07",
+          "title": "Build LDG Operations Router"
+        }
+      ],
+      "follow_up_policy": {
+        "timezone": "Europe/London",
+        "initial_offset_business_days": 4,
+        "second_offset_business_days": 7,
+        "max_followups": 2,
+        "pause_on_reply": true,
+        "cancel_on_optout": true
+      },
+      "discovery_questions": [
+        "What does ChatLDG currently cover, and what existing AI tools are in production?",
+        "What CRM, shared inbox and maintenance systems are already connected?",
+        "Which handoffs are still manual or involve duplicate entry?",
+        "Who owns security, integration and pilot approval?"
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "import_id": "uk-lettings-b001-uk-005-20261209",
+      "operation": "upsert_prospect",
+      "prospect": {
+        "external_id": "UK-005",
+        "company_name": "York Estates",
+        "website": "https://www.yorkestates.co.uk/",
+        "industry": "Estate and letting agencies",
+        "city": "London",
+        "area": "Marylebone",
+        "country": "United Kingdom",
+        "address": "81–82 Crawford Street, London W1H 2HA, United Kingdom (company website)",
+        "priority": "high",
+        "qualification_score": 9,
+        "qualification_score_max": 10,
+        "stage": "preparing_pitch",
+        "primary_contact_id": "UK-005-C01",
+        "general_email": "enquiries@yorkestates.co.uk",
+        "phone": "+44 20 7724 0335",
+        "estimated_setup_fee": 1000,
+        "estimated_monthly_fee": 200,
+        "currency": "GBP",
+        "next_action": "Reconfirm outreach eligibility and contact; build the personalised demo",
+        "research_date": "2026-12-09",
+        "outreach_sent": false,
+        "reply_received": false
+      },
+      "research": [
+        {
+          "id": "UK-005-R01",
+          "title": "Established independent agency",
+          "description": "The agency dates its Marylebone relationship to 1983 and emphasises personal service.",
+          "source_url": "https://www.yorkestates.co.uk/marylebone-blog/meet-the-team",
+          "source_id": "UK-005-S03",
+          "date_researched": "2026-12-09",
+          "verification_status": "company_reported",
+          "confidence": "medium"
+        },
+        {
+          "id": "UK-005-R02",
+          "title": "Small team",
+          "description": "The contact page lists an owner, sales agent, lettings manager, property manager and team secretary.",
+          "source_url": "https://www.yorkestates.co.uk/contact",
+          "source_id": "UK-005-S02",
+          "date_researched": "2026-12-09",
+          "verification_status": "verified",
+          "confidence": "high"
+        },
+        {
+          "id": "UK-005-R03",
+          "title": "Admin responsibilities",
+          "description": "The team interview describes the secretary as supporting the administrative work across the business.",
+          "source_url": "https://www.yorkestates.co.uk/marylebone-blog/meet-the-team",
+          "source_id": "UK-005-S03",
+          "date_researched": "2026-12-09",
+          "verification_status": "company_reported",
+          "confidence": "medium"
+        }
+      ],
+      "sources": [
+        {
+          "id": "UK-005-S01",
+          "title": "Home",
+          "url": "https://www.yorkestates.co.uk/",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-005-S02",
+          "title": "Team and contact",
+          "url": "https://www.yorkestates.co.uk/contact",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-005-S03",
+          "title": "Team interview",
+          "url": "https://www.yorkestates.co.uk/marylebone-blog/meet-the-team",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-005-S04",
+          "title": "Lettings",
+          "url": "https://www.yorkestates.co.uk/lettings",
+          "date_researched": "2026-12-09"
+        }
+      ],
+      "contacts": [
+        {
+          "id": "UK-005-C01",
+          "name": "Julia Lilley",
+          "job_title": "Owner / Founder (Sales)",
+          "business_email": null,
+          "business_phone": "+44 20 7724 0335",
+          "linkedin_profile": null,
+          "source_url": "https://www.yorkestates.co.uk/contact",
+          "verification_date": "2026-12-09",
+          "primary": true,
+          "do_not_contact": false,
+          "contact_notes": "Use enquiries@yorkestates.co.uk only after rechecking role, address and applicable outreach rules. Main telephone is office number; direct email may be absent."
+        },
+        {
+          "id": "UK-005-C02",
+          "name": "George Shamia",
+          "job_title": "Lettings Manager",
+          "business_email": null,
+          "source_url": "https://www.yorkestates.co.uk/contact",
+          "verification_date": "2026-12-09",
+          "primary": false,
+          "do_not_contact": false,
+          "contact_notes": "Secondary route; confirm current role and email before use."
+        },
+        {
+          "id": "UK-005-C03",
+          "name": "Zena Farrow",
+          "job_title": "Property Manager",
+          "business_email": null,
+          "source_url": "https://www.yorkestates.co.uk/contact",
+          "verification_date": "2026-12-09",
+          "primary": false,
+          "do_not_contact": false,
+          "contact_notes": "Secondary route; confirm current role and email before use."
+        },
+        {
+          "id": "UK-005-C04",
+          "name": "Michelle Goldsmith",
+          "job_title": "Team Secretary",
+          "business_email": null,
+          "source_url": "https://www.yorkestates.co.uk/contact",
+          "verification_date": "2026-12-09",
+          "primary": false,
+          "do_not_contact": false,
+          "contact_notes": "Secondary route; confirm current role and email before use."
+        }
+      ],
+      "opportunities": [
+        {
+          "id": "UK-005-O01",
+          "title": "Inbox and admin copilot",
+          "proposed_solution": "Summarise and categorise incoming requests, draft replies and create tasks for staff approval.",
+          "supporting_evidence": "The team lists a secretary and dedicated lettings/property managers.",
+          "priority": "high",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "Which inboxes and spreadsheets does the team use?",
+            "What admin work does Michelle repeat each week?",
+            "How do George and Zena coordinate handovers and viewings?",
+            "Would the team prefer email drafts only or approved CRM actions?"
+          ]
+        },
+        {
+          "id": "UK-005-O02",
+          "title": "Viewing coordination",
+          "proposed_solution": "Collect requirements and offer requested time windows for human confirmation.",
+          "supporting_evidence": "Agency offers residential lettings.",
+          "priority": "medium",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "Is this process already automated?",
+            "What would make a pilot valuable?"
+          ]
+        },
+        {
+          "id": "UK-005-O03",
+          "title": "Landlord updates",
+          "proposed_solution": "Prepare status digests from approved records.",
+          "supporting_evidence": "A dedicated property manager is listed.",
+          "priority": "medium",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "Is this process already automated?",
+            "What would make a pilot valuable?"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "UK-005-ST01",
+          "title": "Discovery",
+          "position": 1,
+          "status": "completed"
+        },
+        {
+          "id": "UK-005-ST02",
+          "title": "Company research",
+          "position": 2,
+          "status": "completed"
+        },
+        {
+          "id": "UK-005-ST03",
+          "title": "Opportunity identification",
+          "position": 3,
+          "status": "completed"
+        },
+        {
+          "id": "UK-005-ST04",
+          "title": "Decision-maker identification",
+          "position": 4,
+          "status": "completed"
+        },
+        {
+          "id": "UK-005-ST05",
+          "title": "Pitch preparation",
+          "position": 5,
+          "status": "completed"
+        },
+        {
+          "id": "UK-005-ST06",
+          "title": "Demonstration preparation",
+          "position": 6,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-005-ST07",
+          "title": "Initial outreach",
+          "position": 7,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-005-ST08",
+          "title": "Follow-up",
+          "position": 8,
+          "status": "waiting"
+        },
+        {
+          "id": "UK-005-ST09",
+          "title": "Reply received",
+          "position": 9,
+          "status": "waiting"
+        },
+        {
+          "id": "UK-005-ST10",
+          "title": "Discovery meeting",
+          "position": 10,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-005-ST11",
+          "title": "Technical assessment",
+          "position": 11,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-005-ST12",
+          "title": "Proposal",
+          "position": 12,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-005-ST13",
+          "title": "Negotiation",
+          "position": 13,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-005-ST14",
+          "title": "Deal outcome",
+          "position": 14,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-005-ST15",
+          "title": "Onboarding",
+          "position": 15,
+          "status": "not_started"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "UK-005-T01",
+          "stage_id": "UK-005-ST01",
+          "title": "Capture prospect and source",
+          "description": "Business located via equivalent central London local search.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-005-T02",
+          "stage_id": "UK-005-ST02",
+          "title": "Research services and signals",
+          "description": "Review evidence and source URLs; no internal audit performed.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-005-T03",
+          "stage_id": "UK-005-ST03",
+          "title": "Identify automation opportunities",
+          "description": "Document hypotheses and risks.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-005-T04",
+          "stage_id": "UK-005-ST04",
+          "title": "Identify decision-makers",
+          "description": "Named roles and available public business contact routes recorded.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-005-T05",
+          "stage_id": "UK-005-ST05",
+          "title": "Draft outreach sequence",
+          "description": "Drafts only; not sent.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-005-T06",
+          "stage_id": "UK-005-ST06",
+          "title": "Reconfirm legal entity, contact and existing systems",
+          "description": "Check UK corporate subscriber status, contact role/address, suppression list and current evidence. If unclear obtain consent or hold.",
+          "status": "ready",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-005-T07",
+          "stage_id": "UK-005-ST06",
+          "title": "Build personalised demo",
+          "description": "York Estates Daily Admin Copilot using synthetic data. Record a 60–90-second video; no real integration.",
+          "status": "not_started",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-005-T06"
+          ],
+          "conditional": false
+        },
+        {
+          "id": "UK-005-T08",
+          "stage_id": "UK-005-ST07",
+          "title": "Review and send introduction",
+          "description": "Only after outreach compliance and demo review; mark sent only after actual send.",
+          "status": "not_started",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-005-T07"
+          ],
+          "conditional": false
+        },
+        {
+          "id": "UK-005-T09",
+          "stage_id": "UK-005-ST08",
+          "title": "First follow-up",
+          "description": "Four UK business days after actual initial send if no reply and no opt-out.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-005-T08"
+          ],
+          "conditional": true
+        },
+        {
+          "id": "UK-005-T10",
+          "stage_id": "UK-005-ST08",
+          "title": "Second and final follow-up",
+          "description": "Seven UK business days after actual first follow-up if no reply and no opt-out; then close the sequence.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-005-T09"
+          ],
+          "conditional": true
+        },
+        {
+          "id": "UK-005-T11",
+          "stage_id": "UK-005-ST09",
+          "title": "Record and classify reply",
+          "description": "Pause pending follow-ups; preserve original text; export context for AI assistance.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-005-T12",
+          "stage_id": "UK-005-ST10",
+          "title": "Discovery call",
+          "description": "Ask the prospect-specific questions; confirm problems, volumes, current stack and success metric.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-005-T13",
+          "stage_id": "UK-005-ST11",
+          "title": "Confirm technical scope",
+          "description": "Map permissions, API access, data retention, approval rules and baseline.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-005-T14",
+          "stage_id": "UK-005-ST12",
+          "title": "Prepare proposal",
+          "description": "Use proposed fees only as discussion starting points; tailor after discovery.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-005-T15",
+          "stage_id": "UK-005-ST13",
+          "title": "Negotiate and approve contract",
+          "description": "Confirm scope, payment, data processing and pilot acceptance criteria.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-005-T16",
+          "stage_id": "UK-005-ST14",
+          "title": "Record outcome",
+          "description": "Won / lost / on hold; record reason and contracted revenue only if agreed.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-005-T17",
+          "stage_id": "UK-005-ST15",
+          "title": "Onboard and deliver",
+          "description": "Kickoff after signed agreement; create integration/test plan.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        }
+      ],
+      "messages": [
+        {
+          "id": "UK-005-M01",
+          "type": "initial_email",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "enquiries@yorkestates.co.uk",
+          "subject": "A small admin assistant for the York Estates team",
+          "body": "Hi Julia,\n\nI read your team introduction and liked how York Estates has kept its Marylebone service personal since 1983.\n\nI’m building a private AI assistant for smaller property teams. It could organise incoming letting enquiries, prepare replies and viewing requests, and turn them into an action list for George and the team, without sending anything until someone approves it.\n\nWould you be open to a 15-minute conversation? I’d be happy to prepare a short demonstration using fictional data.\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-005-ST07",
+          "condition": "After verification and demo preparation",
+          "reply_to_message_id": null
+        },
+        {
+          "id": "UK-005-M02",
+          "type": "linkedin_introduction",
+          "channel": "linkedin",
+          "direction": "outbound",
+          "recipient": "Julia Lilley",
+          "subject": null,
+          "body": "Hi Julia, I came across York Estates while researching London property agencies. I’m building AI workflow assistants and have an idea to support your team’s existing processes. I’d love to connect.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-005-ST07",
+          "condition": "Optional alternative channel; do not duplicate unwanted outreach",
+          "reply_to_message_id": null
+        },
+        {
+          "id": "UK-005-M03",
+          "type": "follow_up_1",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "enquiries@yorkestates.co.uk",
+          "subject": "Re: A small admin assistant for the York Estates team",
+          "body": "Hi Julia,\n\nJust following up on my earlier note. The idea is to help the person handling the shared inbox spend less time sorting and retyping messages, while keeping the personal relationships that make York Estates distinctive.\n\nWould it be useful if I sent over a short example?\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-005-ST08",
+          "condition": "4 UK business days after actual initial email, only if no reply or opt-out",
+          "reply_to_message_id": "UK-005-M01"
+        },
+        {
+          "id": "UK-005-M04",
+          "type": "follow_up_2_final",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "enquiries@yorkestates.co.uk",
+          "subject": "Re: A small admin assistant for the York Estates team",
+          "body": "Hi Julia,\n\nI wanted to close the loop on the York Estates Daily Admin Copilot idea. If this is a priority, I’d be happy to discuss a small pilot around one workflow. If not, no problem at all.\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-005-ST08",
+          "condition": "7 UK business days after actual follow-up 1, only if no reply or opt-out; then stop",
+          "reply_to_message_id": "UK-005-M01"
+        }
+      ],
+      "demos": [
+        {
+          "id": "UK-005-D01",
+          "name": "York Estates Daily Admin Copilot",
+          "purpose": "Private AI administrative copilot for a small relationship-led team, not an automated replacement for client contact.",
+          "status": "not_started",
+          "scenario": "A sample inbox contains a rental applicant, landlord request and existing tenant query.",
+          "workflow_steps": [
+            "Load three synthetic emails and a small mock property list.",
+            "Summarise each email and identify missing information.",
+            "Prepare a personalised draft, suggested owner and next task.",
+            "Show the team reviewing and editing each draft before approval.",
+            "Display the daily action list and time-to-review metric."
+          ],
+          "architecture": "Synthetic input → classify/extract → retrieve approved records → draft action → human review → mock CRM/calendar/ticket update → audit log",
+          "mermaid": "flowchart TD\n A[Sample enquiry] --> B[Classify and extract]\n B --> C[Approved mock records]\n C --> D[Draft next action]\n D --> E{Human approval}\n E -->|Approve| F[Mock system update]\n E -->|Reject or uncertain| G[Human review]\n F --> H[Audit log]",
+          "test_cases": [
+            {
+              "name": "Complete routine request",
+              "expected": "Correct structured draft and appropriate owner; nothing is sent."
+            },
+            {
+              "name": "Incomplete or ambiguous request",
+              "expected": "Ask for missing information or queue for review."
+            },
+            {
+              "name": "Sensitive or high-risk request",
+              "expected": "Human escalation; no automated eligibility, legal, emergency or spending decision."
+            },
+            {
+              "name": "Unapproved integration",
+              "expected": "No external writes; log simulated action only."
+            }
+          ],
+          "development_checklist": [
+            "Build synthetic dataset",
+            "Build demo workflow and approval screen",
+            "Test exceptions and permissions",
+            "Record 60–90 second demo",
+            "Save demo link and screenshots"
+          ],
+          "demo_url": null,
+          "video_url": null,
+          "success_metrics": "Minutes per enquiry, draft acceptance rate, missed follow-up count"
+        }
+      ],
+      "meetings": [],
+      "proposals": [
+        {
+          "id": "UK-005-P01",
+          "title": "Indicative single-workflow pilot",
+          "status": "draft",
+          "currency": "GBP",
+          "setup_fee": 1000,
+          "monthly_fee": 200,
+          "scope": "Private AI administrative copilot for a small relationship-led team, not an automated replacement for client contact.",
+          "assumptions": "Illustrative only; not quoted, agreed or submitted. Integrations and scope subject to discovery. Usage costs and VAT to be confirmed.",
+          "acceptance_criteria": "Minutes per enquiry, draft acceptance rate, missed follow-up count"
+        }
+      ],
+      "notes": [
+        {
+          "id": "UK-005-N01",
+          "body": "Email volume, internal software, legal form and whether automation would be welcome are unconfirmed; verify corporate subscriber status before cold email."
+        },
+        {
+          "id": "UK-005-N02",
+          "body": "Source is an equivalent local business search; exact shared Google Maps list/order unavailable. Score is subjective."
+        },
+        {
+          "id": "UK-005-N03",
+          "body": "All follow-ups conditional. On any reply pause sequence. If opt-out suppress future outreach. On interest offer a tailored demo and discovery call; on existing tool ask what is missing; on price request clarify workflow then offer indicative pilot; on decline stop."
+        }
+      ],
+      "suggested_next_actions": [
+        {
+          "task_id": "UK-005-T06",
+          "title": "Reconfirm contact, corporate status and outreach eligibility"
+        },
+        {
+          "task_id": "UK-005-T07",
+          "title": "Build York Estates Daily Admin Copilot"
+        }
+      ],
+      "follow_up_policy": {
+        "timezone": "Europe/London",
+        "initial_offset_business_days": 4,
+        "second_offset_business_days": 7,
+        "max_followups": 2,
+        "pause_on_reply": true,
+        "cancel_on_optout": true
+      },
+      "discovery_questions": [
+        "Which inboxes and spreadsheets does the team use?",
+        "What admin work does Michelle repeat each week?",
+        "How do George and Zena coordinate handovers and viewings?",
+        "Would the team prefer email drafts only or approved CRM actions?"
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "import_id": "uk-lettings-b001-uk-006-20261209",
+      "operation": "upsert_prospect",
+      "prospect": {
+        "external_id": "UK-006",
+        "company_name": "O’Sullivan Property Consultants",
+        "website": "https://osullivanproperty.co.uk/",
+        "industry": "Estate and letting agencies",
+        "city": "London",
+        "area": "Marylebone",
+        "country": "United Kingdom",
+        "address": "96 Seymour Place, London W1H 1NB, United Kingdom",
+        "priority": "high",
+        "qualification_score": 8,
+        "qualification_score_max": 10,
+        "stage": "preparing_pitch",
+        "primary_contact_id": "UK-006-C01",
+        "general_email": "info@osullivanproperty.co.uk",
+        "phone": "+44 20 7099 0800",
+        "estimated_setup_fee": 2000,
+        "estimated_monthly_fee": 400,
+        "currency": "GBP",
+        "next_action": "Reconfirm outreach eligibility and contact; build the personalised demo",
+        "research_date": "2026-12-09",
+        "outreach_sent": false,
+        "reply_received": false
+      },
+      "research": [
+        {
+          "id": "UK-006-R01",
+          "title": "Boutique agency",
+          "description": "The firm describes itself as independent, founded in 2005, with residential letting, management and investment advisory services.",
+          "source_url": "https://osullivanproperty.co.uk/about-us",
+          "source_id": "UK-006-S04",
+          "date_researched": "2026-12-09",
+          "verification_status": "verified",
+          "confidence": "high"
+        },
+        {
+          "id": "UK-006-R02",
+          "title": "High-value personal service",
+          "description": "The CEO profile emphasises discretion and service for high-net-worth clients and referral relationships.",
+          "source_url": "https://osullivanproperty.co.uk/agent-profile/hamza-lakhany",
+          "source_id": "UK-006-S01",
+          "date_researched": "2026-12-09",
+          "verification_status": "company_reported",
+          "confidence": "medium"
+        },
+        {
+          "id": "UK-006-R03",
+          "title": "Applicant qualification",
+          "description": "The team describes its letting negotiator’s work as viewings, applicant qualification, negotiation and move-ins.",
+          "source_url": "https://osullivanproperty.co.uk/team",
+          "source_id": "UK-006-S02",
+          "date_researched": "2026-12-09",
+          "verification_status": "verified",
+          "confidence": "high"
+        },
+        {
+          "id": "UK-006-R04",
+          "title": "Digital intake",
+          "description": "The website provides rental and sales listings, valuation and contact options.",
+          "source_url": "https://osullivanproperty.co.uk/contact-us",
+          "source_id": "UK-006-S03",
+          "date_researched": "2026-12-09",
+          "verification_status": "verified",
+          "confidence": "high"
+        }
+      ],
+      "sources": [
+        {
+          "id": "UK-006-S01",
+          "title": "CEO profile",
+          "url": "https://osullivanproperty.co.uk/agent-profile/hamza-lakhany",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-006-S02",
+          "title": "Team",
+          "url": "https://osullivanproperty.co.uk/team",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-006-S03",
+          "title": "Contact",
+          "url": "https://osullivanproperty.co.uk/contact-us",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-006-S04",
+          "title": "About",
+          "url": "https://osullivanproperty.co.uk/about-us",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-006-S05",
+          "title": "Professional directory",
+          "url": "https://www.propertymark.co.uk/company/o-sullivan-property-consultants-ltd.html",
+          "date_researched": "2026-12-09"
+        }
+      ],
+      "contacts": [
+        {
+          "id": "UK-006-C01",
+          "name": "Hamza Lakhany",
+          "job_title": "Founder and CEO",
+          "business_email": null,
+          "business_phone": "+44 20 7099 0800",
+          "linkedin_profile": null,
+          "source_url": "https://osullivanproperty.co.uk/agent-profile/hamza-lakhany",
+          "verification_date": "2026-12-09",
+          "primary": true,
+          "do_not_contact": false,
+          "contact_notes": "Use info@osullivanproperty.co.uk only after rechecking role, address and applicable outreach rules. Main telephone is office number; direct email may be absent."
+        },
+        {
+          "id": "UK-006-C02",
+          "name": "Shakhin Gassanov",
+          "job_title": "Lettings Negotiator",
+          "business_email": null,
+          "source_url": "https://osullivanproperty.co.uk/team",
+          "verification_date": "2026-12-09",
+          "primary": false,
+          "do_not_contact": false,
+          "contact_notes": "Secondary route; confirm current role and email before use."
+        },
+        {
+          "id": "UK-006-C03",
+          "name": "Zahira Barok-Eltohame",
+          "job_title": "Property and Portfolio Manager",
+          "business_email": null,
+          "source_url": "https://osullivanproperty.co.uk/team",
+          "verification_date": "2026-12-09",
+          "primary": false,
+          "do_not_contact": false,
+          "contact_notes": "Secondary route; confirm current role and email before use."
+        }
+      ],
+      "opportunities": [
+        {
+          "id": "UK-006-O01",
+          "title": "Concierge enquiry intake",
+          "proposed_solution": "Capture property preferences, availability and contact details, prepare a brief and assign a negotiator.",
+          "supporting_evidence": "Boutique client service and letting qualification are stated.",
+          "priority": "high",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "How do clients currently arrive: referrals, phone, website or portals?",
+            "Which stages of applicant qualification are repetitive?",
+            "What privacy and data-location requirements apply to client information?",
+            "Which staff and systems need access to the client brief?"
+          ]
+        },
+        {
+          "id": "UK-006-O02",
+          "title": "Viewing request coordination",
+          "proposed_solution": "Propose slots based on approved calendar data and staff confirmation.",
+          "supporting_evidence": "Team describes handling viewings.",
+          "priority": "medium",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "Is this process already automated?",
+            "What would make a pilot valuable?"
+          ]
+        },
+        {
+          "id": "UK-006-O03",
+          "title": "Portfolio manager inbox",
+          "proposed_solution": "Summarise and route landlord requests and draft updates.",
+          "supporting_evidence": "Management and portfolio roles are listed.",
+          "priority": "medium",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "Is this process already automated?",
+            "What would make a pilot valuable?"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "UK-006-ST01",
+          "title": "Discovery",
+          "position": 1,
+          "status": "completed"
+        },
+        {
+          "id": "UK-006-ST02",
+          "title": "Company research",
+          "position": 2,
+          "status": "completed"
+        },
+        {
+          "id": "UK-006-ST03",
+          "title": "Opportunity identification",
+          "position": 3,
+          "status": "completed"
+        },
+        {
+          "id": "UK-006-ST04",
+          "title": "Decision-maker identification",
+          "position": 4,
+          "status": "completed"
+        },
+        {
+          "id": "UK-006-ST05",
+          "title": "Pitch preparation",
+          "position": 5,
+          "status": "completed"
+        },
+        {
+          "id": "UK-006-ST06",
+          "title": "Demonstration preparation",
+          "position": 6,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-006-ST07",
+          "title": "Initial outreach",
+          "position": 7,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-006-ST08",
+          "title": "Follow-up",
+          "position": 8,
+          "status": "waiting"
+        },
+        {
+          "id": "UK-006-ST09",
+          "title": "Reply received",
+          "position": 9,
+          "status": "waiting"
+        },
+        {
+          "id": "UK-006-ST10",
+          "title": "Discovery meeting",
+          "position": 10,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-006-ST11",
+          "title": "Technical assessment",
+          "position": 11,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-006-ST12",
+          "title": "Proposal",
+          "position": 12,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-006-ST13",
+          "title": "Negotiation",
+          "position": 13,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-006-ST14",
+          "title": "Deal outcome",
+          "position": 14,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-006-ST15",
+          "title": "Onboarding",
+          "position": 15,
+          "status": "not_started"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "UK-006-T01",
+          "stage_id": "UK-006-ST01",
+          "title": "Capture prospect and source",
+          "description": "Business located via equivalent central London local search.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-006-T02",
+          "stage_id": "UK-006-ST02",
+          "title": "Research services and signals",
+          "description": "Review evidence and source URLs; no internal audit performed.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-006-T03",
+          "stage_id": "UK-006-ST03",
+          "title": "Identify automation opportunities",
+          "description": "Document hypotheses and risks.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-006-T04",
+          "stage_id": "UK-006-ST04",
+          "title": "Identify decision-makers",
+          "description": "Named roles and available public business contact routes recorded.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-006-T05",
+          "stage_id": "UK-006-ST05",
+          "title": "Draft outreach sequence",
+          "description": "Drafts only; not sent.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-006-T06",
+          "stage_id": "UK-006-ST06",
+          "title": "Reconfirm legal entity, contact and existing systems",
+          "description": "Check UK corporate subscriber status, contact role/address, suppression list and current evidence. If unclear obtain consent or hold.",
+          "status": "ready",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-006-T07",
+          "stage_id": "UK-006-ST06",
+          "title": "Build personalised demo",
+          "description": "O’Sullivan Private Property Concierge using synthetic data. Record a 60–90-second video; no real integration.",
+          "status": "not_started",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-006-T06"
+          ],
+          "conditional": false
+        },
+        {
+          "id": "UK-006-T08",
+          "stage_id": "UK-006-ST07",
+          "title": "Review and send introduction",
+          "description": "Only after outreach compliance and demo review; mark sent only after actual send.",
+          "status": "not_started",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-006-T07"
+          ],
+          "conditional": false
+        },
+        {
+          "id": "UK-006-T09",
+          "stage_id": "UK-006-ST08",
+          "title": "First follow-up",
+          "description": "Four UK business days after actual initial send if no reply and no opt-out.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-006-T08"
+          ],
+          "conditional": true
+        },
+        {
+          "id": "UK-006-T10",
+          "stage_id": "UK-006-ST08",
+          "title": "Second and final follow-up",
+          "description": "Seven UK business days after actual first follow-up if no reply and no opt-out; then close the sequence.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-006-T09"
+          ],
+          "conditional": true
+        },
+        {
+          "id": "UK-006-T11",
+          "stage_id": "UK-006-ST09",
+          "title": "Record and classify reply",
+          "description": "Pause pending follow-ups; preserve original text; export context for AI assistance.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-006-T12",
+          "stage_id": "UK-006-ST10",
+          "title": "Discovery call",
+          "description": "Ask the prospect-specific questions; confirm problems, volumes, current stack and success metric.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-006-T13",
+          "stage_id": "UK-006-ST11",
+          "title": "Confirm technical scope",
+          "description": "Map permissions, API access, data retention, approval rules and baseline.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-006-T14",
+          "stage_id": "UK-006-ST12",
+          "title": "Prepare proposal",
+          "description": "Use proposed fees only as discussion starting points; tailor after discovery.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-006-T15",
+          "stage_id": "UK-006-ST13",
+          "title": "Negotiate and approve contract",
+          "description": "Confirm scope, payment, data processing and pilot acceptance criteria.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-006-T16",
+          "stage_id": "UK-006-ST14",
+          "title": "Record outcome",
+          "description": "Won / lost / on hold; record reason and contracted revenue only if agreed.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-006-T17",
+          "stage_id": "UK-006-ST15",
+          "title": "Onboard and deliver",
+          "description": "Kickoff after signed agreement; create integration/test plan.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        }
+      ],
+      "messages": [
+        {
+          "id": "UK-006-M01",
+          "type": "initial_email",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "info@osullivanproperty.co.uk",
+          "subject": "A private enquiry assistant for O’Sullivan Property",
+          "body": "Hi Hamza,\n\nI was interested in O’Sullivan’s boutique approach to Central London lettings and investment property, particularly your emphasis on discretion and referrals.\n\nI’m developing AI agents that can help negotiators capture a client’s property requirements and prepare a concise, private briefing before a conversation or viewing. Your team would retain control of recommendations, availability and all sensitive decisions.\n\nWould you be open to a 15-minute conversation? I’d be happy to prepare a short demonstration using fictional data.\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-006-ST07",
+          "condition": "After verification and demo preparation",
+          "reply_to_message_id": null
+        },
+        {
+          "id": "UK-006-M02",
+          "type": "linkedin_introduction",
+          "channel": "linkedin",
+          "direction": "outbound",
+          "recipient": "Hamza Lakhany",
+          "subject": null,
+          "body": "Hi Hamza, I came across O’Sullivan Property Consultants while researching London property agencies. I’m building AI workflow assistants and have an idea to support your team’s existing processes. I’d love to connect.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-006-ST07",
+          "condition": "Optional alternative channel; do not duplicate unwanted outreach",
+          "reply_to_message_id": null
+        },
+        {
+          "id": "UK-006-M03",
+          "type": "follow_up_1",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "info@osullivanproperty.co.uk",
+          "subject": "Re: A private enquiry assistant for O’Sullivan Property",
+          "body": "Hi Hamza,\n\nJust following up on my earlier note. I can illustrate how a new rental enquiry could become a clear brief covering location, budget, move-in date and viewing availability, ready for a negotiator to review without changing the personal service.\n\nWould it be useful if I sent over a short example?\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-006-ST08",
+          "condition": "4 UK business days after actual initial email, only if no reply or opt-out",
+          "reply_to_message_id": "UK-006-M01"
+        },
+        {
+          "id": "UK-006-M04",
+          "type": "follow_up_2_final",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "info@osullivanproperty.co.uk",
+          "subject": "Re: A private enquiry assistant for O’Sullivan Property",
+          "body": "Hi Hamza,\n\nI wanted to close the loop on the O’Sullivan Private Property Concierge idea. If this is a priority, I’d be happy to discuss a small pilot around one workflow. If not, no problem at all.\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-006-ST08",
+          "condition": "7 UK business days after actual follow-up 1, only if no reply or opt-out; then stop",
+          "reply_to_message_id": "UK-006-M01"
+        }
+      ],
+      "demos": [
+        {
+          "id": "UK-006-D01",
+          "name": "O’Sullivan Private Property Concierge",
+          "purpose": "Private concierge-style enquiry copilot that produces a structured brief for human negotiators.",
+          "status": "not_started",
+          "scenario": "An illustrative client wants a two-bedroom Central London apartment and a viewing next week.",
+          "workflow_steps": [
+            "Capture preferred locations, budget, move-in date and viewing windows.",
+            "Retrieve only approved mock listings and clearly state when availability is unconfirmed.",
+            "Draft a concise client brief and propose next steps for the negotiator.",
+            "Create a mock calendar request that must be approved before sending.",
+            "Show private data access controls and a human escalation path."
+          ],
+          "architecture": "Synthetic input → classify/extract → retrieve approved records → draft action → human review → mock CRM/calendar/ticket update → audit log",
+          "mermaid": "flowchart TD\n A[Sample enquiry] --> B[Classify and extract]\n B --> C[Approved mock records]\n C --> D[Draft next action]\n D --> E{Human approval}\n E -->|Approve| F[Mock system update]\n E -->|Reject or uncertain| G[Human review]\n F --> H[Audit log]",
+          "test_cases": [
+            {
+              "name": "Complete routine request",
+              "expected": "Correct structured draft and appropriate owner; nothing is sent."
+            },
+            {
+              "name": "Incomplete or ambiguous request",
+              "expected": "Ask for missing information or queue for review."
+            },
+            {
+              "name": "Sensitive or high-risk request",
+              "expected": "Human escalation; no automated eligibility, legal, emergency or spending decision."
+            },
+            {
+              "name": "Unapproved integration",
+              "expected": "No external writes; log simulated action only."
+            }
+          ],
+          "development_checklist": [
+            "Build synthetic dataset",
+            "Build demo workflow and approval screen",
+            "Test exceptions and permissions",
+            "Record 60–90 second demo",
+            "Save demo link and screenshots"
+          ],
+          "demo_url": null,
+          "video_url": null,
+          "success_metrics": "Time to first useful briefing; information completeness; human approval and privacy controls"
+        }
+      ],
+      "meetings": [],
+      "proposals": [
+        {
+          "id": "UK-006-P01",
+          "title": "Indicative single-workflow pilot",
+          "status": "draft",
+          "currency": "GBP",
+          "setup_fee": 2000,
+          "monthly_fee": 400,
+          "scope": "Private concierge-style enquiry copilot that produces a structured brief for human negotiators.",
+          "assumptions": "Illustrative only; not quoted, agreed or submitted. Integrations and scope subject to discovery. Usage costs and VAT to be confirmed.",
+          "acceptance_criteria": "Time to first useful briefing; information completeness; human approval and privacy controls"
+        }
+      ],
+      "notes": [
+        {
+          "id": "UK-006-N01",
+          "body": "Lead volume, CRM, current automation and data requirements are not confirmed. Never promise access to off-market listings."
+        },
+        {
+          "id": "UK-006-N02",
+          "body": "Source is an equivalent local business search; exact shared Google Maps list/order unavailable. Score is subjective."
+        },
+        {
+          "id": "UK-006-N03",
+          "body": "All follow-ups conditional. On any reply pause sequence. If opt-out suppress future outreach. On interest offer a tailored demo and discovery call; on existing tool ask what is missing; on price request clarify workflow then offer indicative pilot; on decline stop."
+        }
+      ],
+      "suggested_next_actions": [
+        {
+          "task_id": "UK-006-T06",
+          "title": "Reconfirm contact, corporate status and outreach eligibility"
+        },
+        {
+          "task_id": "UK-006-T07",
+          "title": "Build O’Sullivan Private Property Concierge"
+        }
+      ],
+      "follow_up_policy": {
+        "timezone": "Europe/London",
+        "initial_offset_business_days": 4,
+        "second_offset_business_days": 7,
+        "max_followups": 2,
+        "pause_on_reply": true,
+        "cancel_on_optout": true
+      },
+      "discovery_questions": [
+        "How do clients currently arrive: referrals, phone, website or portals?",
+        "Which stages of applicant qualification are repetitive?",
+        "What privacy and data-location requirements apply to client information?",
+        "Which staff and systems need access to the client brief?"
+      ]
+    },
+    {
+      "schema_version": "1.0",
+      "import_id": "uk-lettings-b001-uk-007-20261209",
+      "operation": "upsert_prospect",
+      "prospect": {
+        "external_id": "UK-007",
+        "company_name": "Greater London Properties",
+        "website": "https://www.greaterlondonproperties.co.uk/",
+        "industry": "Estate and letting agencies",
+        "city": "London",
+        "area": "Soho",
+        "country": "United Kingdom",
+        "address": "49 Broadwick Street, Soho, London W1F 9QR, United Kingdom",
+        "priority": "high",
+        "qualification_score": 9,
+        "qualification_score_max": 10,
+        "stage": "preparing_pitch",
+        "primary_contact_id": "UK-007-C01",
+        "general_email": null,
+        "phone": "+44 20 7734 4062",
+        "estimated_setup_fee": 3000,
+        "estimated_monthly_fee": 600,
+        "currency": "GBP",
+        "next_action": "Reconfirm outreach eligibility and contact; build the personalised demo",
+        "research_date": "2026-12-09",
+        "outreach_sent": false,
+        "reply_received": false
+      },
+      "research": [
+        {
+          "id": "UK-007-R01",
+          "title": "Agency scope",
+          "description": "Company LinkedIn describes independent residential sales, lettings and property management since 2003.",
+          "source_url": "https://uk.linkedin.com/company/greaterlondonproperties.co.uk",
+          "source_id": "UK-007-S01",
+          "date_researched": "2026-12-09",
+          "verification_status": "company_reported",
+          "confidence": "medium"
+        },
+        {
+          "id": "UK-007-R02",
+          "title": "Portfolio hiring signal",
+          "description": "A publicly indexed listing advertised Property & Portfolio Manager at £39k+ and described responsibility for tenants and open issues. Live listing status not confirmed.",
+          "source_url": "https://uk.linkedin.com/jobs/view/property-portfolio-manager-%C2%A339k%2Bsalary-depending-on-experience-at-greater-london-properties-4487759989",
+          "source_id": "UK-007-S03",
+          "date_researched": "2026-12-09",
+          "verification_status": "indexed_listing",
+          "confidence": "medium"
+        },
+        {
+          "id": "UK-007-R03",
+          "title": "Tenancy workflow hiring signal",
+          "description": "A separate indexed listing for Head of Tenancy & Client Experience describes managing deal-agreed to move-in files and removing administration from the team. Live status not confirmed.",
+          "source_url": "https://uk.linkedin.com/jobs/view/head-of-tenancy-client-experience-at-greater-london-properties-4490341635",
+          "source_id": "UK-007-S04",
+          "date_researched": "2026-12-09",
+          "verification_status": "indexed_listing",
+          "confidence": "medium"
+        },
+        {
+          "id": "UK-007-R04",
+          "title": "Founder recruiting",
+          "description": "Rob Hill publicly posted about recruiting a property manager to serve landlords and tenants.",
+          "source_url": "https://uk.linkedin.com/in/rob-hill-b7082616",
+          "source_id": "UK-007-S02",
+          "date_researched": "2026-12-09",
+          "verification_status": "company_reported",
+          "confidence": "medium"
+        }
+      ],
+      "sources": [
+        {
+          "id": "UK-007-S01",
+          "title": "Company LinkedIn",
+          "url": "https://uk.linkedin.com/company/greaterlondonproperties.co.uk",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-007-S02",
+          "title": "Founder profile and hiring post",
+          "url": "https://uk.linkedin.com/in/rob-hill-b7082616",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-007-S03",
+          "title": "Portfolio manager job",
+          "url": "https://uk.linkedin.com/jobs/view/property-portfolio-manager-%C2%A339k%2Bsalary-depending-on-experience-at-greater-london-properties-4487759989",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-007-S04",
+          "title": "Tenancy experience job",
+          "url": "https://uk.linkedin.com/jobs/view/head-of-tenancy-client-experience-at-greater-london-properties-4490341635",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-007-S05",
+          "title": "Director and public business email",
+          "url": "https://b-hivepartners.com/greater-london-properties/",
+          "date_researched": "2026-12-09"
+        },
+        {
+          "id": "UK-007-S06",
+          "title": "Companies House officers",
+          "url": "https://find-and-update.company-information.service.gov.uk/company/07454992/officers",
+          "date_researched": "2026-12-09"
+        }
+      ],
+      "contacts": [
+        {
+          "id": "UK-007-C01",
+          "name": "Rob Hill",
+          "job_title": "Founder / Director",
+          "business_email": "rob@glp.co.uk",
+          "business_phone": "+44 20 7734 4062",
+          "linkedin_profile": "https://uk.linkedin.com/in/rob-hill-b7082616",
+          "source_url": "https://b-hivepartners.com/greater-london-properties/",
+          "verification_date": "2026-12-09",
+          "primary": true,
+          "do_not_contact": false,
+          "contact_notes": "Use rob@glp.co.uk only after rechecking role, address and applicable outreach rules. Main telephone is office number; direct email may be absent."
+        },
+        {
+          "id": "UK-007-C02",
+          "name": "Kate Hill",
+          "job_title": "Director / recruitment contact",
+          "business_email": "kate@glp.co.uk",
+          "source_url": "https://uk.linkedin.com/in/rob-hill-b7082616",
+          "verification_date": "2026-12-09",
+          "primary": false,
+          "do_not_contact": false,
+          "contact_notes": "Secondary route; confirm current role and email before use."
+        },
+        {
+          "id": "UK-007-C03",
+          "name": "Megan Cutforth",
+          "job_title": "Lettings Director",
+          "business_email": null,
+          "source_url": "https://uk.linkedin.com/company/greaterlondonproperties.co.uk",
+          "verification_date": "2026-12-09",
+          "primary": false,
+          "do_not_contact": false,
+          "contact_notes": "Secondary route; confirm current role and email before use."
+        }
+      ],
+      "opportunities": [
+        {
+          "id": "UK-007-O01",
+          "title": "Tenancy progression tracker",
+          "proposed_solution": "Track missing move-in documents, deadlines and dependencies; draft chasers and escalate exceptions.",
+          "supporting_evidence": "Head of Tenancy & Client Experience listing describes deal-agreed to move-in quality.",
+          "priority": "high",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "Are the advertised roles still being recruited, and which workflows are the most time-consuming?",
+            "Which systems manage tenancy progression, references and open maintenance tickets?",
+            "What checklist and approvals are required before move-in?",
+            "What baseline time-to-move-in and staff admin time can we measure?"
+          ]
+        },
+        {
+          "id": "UK-007-O02",
+          "title": "Portfolio issue tracker",
+          "proposed_solution": "Convert tenant messages into tickets with history, next action and responsible staff.",
+          "supporting_evidence": "Portfolio manager listing describes tenants and open issues.",
+          "priority": "medium",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "Is this process already automated?",
+            "What would make a pilot valuable?"
+          ]
+        },
+        {
+          "id": "UK-007-O03",
+          "title": "Management reporting",
+          "proposed_solution": "Prepare a weekly exceptions and landlord-update summary.",
+          "supporting_evidence": "The listings emphasise coordination across teams and quality.",
+          "priority": "medium",
+          "status": "hypothesis",
+          "required_integrations": [
+            "Approved CRM or mock adapter",
+            "Shared inbox or mock message feed",
+            "Staff approval queue"
+          ],
+          "risks": [
+            "Existing automation may overlap; confirm during discovery",
+            "No autonomous eligibility, compliance, spending or safety decisions"
+          ],
+          "discovery_questions": [
+            "Is this process already automated?",
+            "What would make a pilot valuable?"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "UK-007-ST01",
+          "title": "Discovery",
+          "position": 1,
+          "status": "completed"
+        },
+        {
+          "id": "UK-007-ST02",
+          "title": "Company research",
+          "position": 2,
+          "status": "completed"
+        },
+        {
+          "id": "UK-007-ST03",
+          "title": "Opportunity identification",
+          "position": 3,
+          "status": "completed"
+        },
+        {
+          "id": "UK-007-ST04",
+          "title": "Decision-maker identification",
+          "position": 4,
+          "status": "completed"
+        },
+        {
+          "id": "UK-007-ST05",
+          "title": "Pitch preparation",
+          "position": 5,
+          "status": "completed"
+        },
+        {
+          "id": "UK-007-ST06",
+          "title": "Demonstration preparation",
+          "position": 6,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-007-ST07",
+          "title": "Initial outreach",
+          "position": 7,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-007-ST08",
+          "title": "Follow-up",
+          "position": 8,
+          "status": "waiting"
+        },
+        {
+          "id": "UK-007-ST09",
+          "title": "Reply received",
+          "position": 9,
+          "status": "waiting"
+        },
+        {
+          "id": "UK-007-ST10",
+          "title": "Discovery meeting",
+          "position": 10,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-007-ST11",
+          "title": "Technical assessment",
+          "position": 11,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-007-ST12",
+          "title": "Proposal",
+          "position": 12,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-007-ST13",
+          "title": "Negotiation",
+          "position": 13,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-007-ST14",
+          "title": "Deal outcome",
+          "position": 14,
+          "status": "not_started"
+        },
+        {
+          "id": "UK-007-ST15",
+          "title": "Onboarding",
+          "position": 15,
+          "status": "not_started"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "UK-007-T01",
+          "stage_id": "UK-007-ST01",
+          "title": "Capture prospect and source",
+          "description": "Business located via equivalent central London local search.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-007-T02",
+          "stage_id": "UK-007-ST02",
+          "title": "Research services and signals",
+          "description": "Review evidence and source URLs; no internal audit performed.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-007-T03",
+          "stage_id": "UK-007-ST03",
+          "title": "Identify automation opportunities",
+          "description": "Document hypotheses and risks.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-007-T04",
+          "stage_id": "UK-007-ST04",
+          "title": "Identify decision-makers",
+          "description": "Named roles and available public business contact routes recorded.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-007-T05",
+          "stage_id": "UK-007-ST05",
+          "title": "Draft outreach sequence",
+          "description": "Drafts only; not sent.",
+          "status": "completed",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": "2026-12-09",
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-007-T06",
+          "stage_id": "UK-007-ST06",
+          "title": "Reconfirm legal entity, contact and existing systems",
+          "description": "Check UK corporate subscriber status, contact role/address, suppression list and current evidence. If unclear obtain consent or hold.",
+          "status": "ready",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": false
+        },
+        {
+          "id": "UK-007-T07",
+          "stage_id": "UK-007-ST06",
+          "title": "Build personalised demo",
+          "description": "GLP Tenancy Progression Copilot using synthetic data. Record a 60–90-second video; no real integration.",
+          "status": "not_started",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-007-T06"
+          ],
+          "conditional": false
+        },
+        {
+          "id": "UK-007-T08",
+          "stage_id": "UK-007-ST07",
+          "title": "Review and send introduction",
+          "description": "Only after outreach compliance and demo review; mark sent only after actual send.",
+          "status": "not_started",
+          "priority": "high",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-007-T07"
+          ],
+          "conditional": false
+        },
+        {
+          "id": "UK-007-T09",
+          "stage_id": "UK-007-ST08",
+          "title": "First follow-up",
+          "description": "Four UK business days after actual initial send if no reply and no opt-out.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-007-T08"
+          ],
+          "conditional": true
+        },
+        {
+          "id": "UK-007-T10",
+          "stage_id": "UK-007-ST08",
+          "title": "Second and final follow-up",
+          "description": "Seven UK business days after actual first follow-up if no reply and no opt-out; then close the sequence.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [
+            "UK-007-T09"
+          ],
+          "conditional": true
+        },
+        {
+          "id": "UK-007-T11",
+          "stage_id": "UK-007-ST09",
+          "title": "Record and classify reply",
+          "description": "Pause pending follow-ups; preserve original text; export context for AI assistance.",
+          "status": "waiting",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-007-T12",
+          "stage_id": "UK-007-ST10",
+          "title": "Discovery call",
+          "description": "Ask the prospect-specific questions; confirm problems, volumes, current stack and success metric.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-007-T13",
+          "stage_id": "UK-007-ST11",
+          "title": "Confirm technical scope",
+          "description": "Map permissions, API access, data retention, approval rules and baseline.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-007-T14",
+          "stage_id": "UK-007-ST12",
+          "title": "Prepare proposal",
+          "description": "Use proposed fees only as discussion starting points; tailor after discovery.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-007-T15",
+          "stage_id": "UK-007-ST13",
+          "title": "Negotiate and approve contract",
+          "description": "Confirm scope, payment, data processing and pilot acceptance criteria.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-007-T16",
+          "stage_id": "UK-007-ST14",
+          "title": "Record outcome",
+          "description": "Won / lost / on hold; record reason and contracted revenue only if agreed.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        },
+        {
+          "id": "UK-007-T17",
+          "stage_id": "UK-007-ST15",
+          "title": "Onboard and deliver",
+          "description": "Kickoff after signed agreement; create integration/test plan.",
+          "status": "not_started",
+          "priority": "medium",
+          "due_date": null,
+          "completed_date": null,
+          "dependencies": [],
+          "conditional": true
+        }
+      ],
+      "messages": [
+        {
+          "id": "UK-007-M01",
+          "type": "initial_email",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "rob@glp.co.uk",
+          "subject": "An idea to support GLP’s tenancy and portfolio teams",
+          "body": "Hi Rob,\n\nI came across GLP’s advertised Property & Portfolio Manager and Head of Tenancy & Client Experience roles. The emphasis on coordinating tenant issues and keeping files moving from deal agreed to move-in caught my attention.\n\nI’m building AI workflow assistants that could support those teams by tracking missing documents, preparing routine chasers, organising open issues and drafting handovers. It would not replace the judgement or relationships of your property managers.\n\nWould you be open to a 15-minute conversation? I’d be happy to prepare a short demonstration using fictional data.\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-007-ST07",
+          "condition": "After verification and demo preparation",
+          "reply_to_message_id": null
+        },
+        {
+          "id": "UK-007-M02",
+          "type": "linkedin_introduction",
+          "channel": "linkedin",
+          "direction": "outbound",
+          "recipient": "Rob Hill",
+          "subject": null,
+          "body": "Hi Rob, I came across Greater London Properties while researching London property agencies. I’m building AI workflow assistants and have an idea to support your team’s existing processes. I’d love to connect.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-007-ST07",
+          "condition": "Optional alternative channel; do not duplicate unwanted outreach",
+          "reply_to_message_id": null
+        },
+        {
+          "id": "UK-007-M03",
+          "type": "follow_up_1",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "rob@glp.co.uk",
+          "subject": "Re: An idea to support GLP’s tenancy and portfolio teams",
+          "body": "Hi Rob,\n\nJust following up on my earlier note. One pilot could take a sample tenancy file and show exactly what is missing, who needs to act and what message is ready for approval. That would give your team a concrete way to assess whether the admin burden could be reduced.\n\nWould it be useful if I sent over a short example?\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-007-ST08",
+          "condition": "4 UK business days after actual initial email, only if no reply or opt-out",
+          "reply_to_message_id": "UK-007-M01"
+        },
+        {
+          "id": "UK-007-M04",
+          "type": "follow_up_2_final",
+          "channel": "email",
+          "direction": "outbound",
+          "recipient": "rob@glp.co.uk",
+          "subject": "Re: An idea to support GLP’s tenancy and portfolio teams",
+          "body": "Hi Rob,\n\nI wanted to close the loop on the GLP Tenancy Progression Copilot idea. If this is a priority, I’d be happy to discuss a small pilot around one workflow. If not, no problem at all.\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+          "status": "draft",
+          "created_date": "2026-12-09",
+          "scheduled_date": null,
+          "sent_date": null,
+          "stage_id": "UK-007-ST08",
+          "condition": "7 UK business days after actual follow-up 1, only if no reply or opt-out; then stop",
+          "reply_to_message_id": "UK-007-M01"
+        }
+      ],
+      "demos": [
+        {
+          "id": "UK-007-D01",
+          "name": "GLP Tenancy Progression Copilot",
+          "purpose": "Tenancy progression and portfolio operations copilot, explicitly supporting staff rather than replacing the advertised hires.",
+          "status": "not_started",
+          "scenario": "A mock tenancy is agreed with an outstanding reference, document and move-in appointment.",
+          "workflow_steps": [
+            "Load a fictional tenancy file with required fields, consented document metadata and deadlines.",
+            "Compare it against a configurable staff-approved checklist and identify missing items.",
+            "Draft a chaser and assign a review task; distinguish a blocked file from a routine reminder.",
+            "Route compliance, eligibility, affordability and approval decisions to authorised staff.",
+            "Show a queue dashboard of blocked files, next actions and audit history."
+          ],
+          "architecture": "Synthetic input → classify/extract → retrieve approved records → draft action → human review → mock CRM/calendar/ticket update → audit log",
+          "mermaid": "flowchart TD\n A[Sample enquiry] --> B[Classify and extract]\n B --> C[Approved mock records]\n C --> D[Draft next action]\n D --> E{Human approval}\n E -->|Approve| F[Mock system update]\n E -->|Reject or uncertain| G[Human review]\n F --> H[Audit log]",
+          "test_cases": [
+            {
+              "name": "Complete routine request",
+              "expected": "Correct structured draft and appropriate owner; nothing is sent."
+            },
+            {
+              "name": "Incomplete or ambiguous request",
+              "expected": "Ask for missing information or queue for review."
+            },
+            {
+              "name": "Sensitive or high-risk request",
+              "expected": "Human escalation; no automated eligibility, legal, emergency or spending decision."
+            },
+            {
+              "name": "Unapproved integration",
+              "expected": "No external writes; log simulated action only."
+            }
+          ],
+          "development_checklist": [
+            "Build synthetic dataset",
+            "Build demo workflow and approval screen",
+            "Test exceptions and permissions",
+            "Record 60–90 second demo",
+            "Save demo link and screenshots"
+          ],
+          "demo_url": null,
+          "video_url": null,
+          "success_metrics": "Time spent on file chasing; missing-item detection; overdue actions; time to move-in (with baseline)"
+        }
+      ],
+      "meetings": [],
+      "proposals": [
+        {
+          "id": "UK-007-P01",
+          "title": "Indicative single-workflow pilot",
+          "status": "draft",
+          "currency": "GBP",
+          "setup_fee": 3000,
+          "monthly_fee": 600,
+          "scope": "Tenancy progression and portfolio operations copilot, explicitly supporting staff rather than replacing the advertised hires.",
+          "assumptions": "Illustrative only; not quoted, agreed or submitted. Integrations and scope subject to discovery. Usage costs and VAT to be confirmed.",
+          "acceptance_criteria": "Time spent on file chasing; missing-item detection; overdue actions; time to move-in (with baseline)"
+        }
+      ],
+      "notes": [
+        {
+          "id": "UK-007-N01",
+          "body": "The indexed job posts may have closed; current hiring status, software, budget and workload are unknown."
+        },
+        {
+          "id": "UK-007-N02",
+          "body": "Source is an equivalent local business search; exact shared Google Maps list/order unavailable. Score is subjective."
+        },
+        {
+          "id": "UK-007-N03",
+          "body": "All follow-ups conditional. On any reply pause sequence. If opt-out suppress future outreach. On interest offer a tailored demo and discovery call; on existing tool ask what is missing; on price request clarify workflow then offer indicative pilot; on decline stop."
+        }
+      ],
+      "suggested_next_actions": [
+        {
+          "task_id": "UK-007-T06",
+          "title": "Reconfirm contact, corporate status and outreach eligibility"
+        },
+        {
+          "task_id": "UK-007-T07",
+          "title": "Build GLP Tenancy Progression Copilot"
+        }
+      ],
+      "follow_up_policy": {
+        "timezone": "Europe/London",
+        "initial_offset_business_days": 4,
+        "second_offset_business_days": 7,
+        "max_followups": 2,
+        "pause_on_reply": true,
+        "cancel_on_optout": true
+      },
+      "discovery_questions": [
+        "Are the advertised roles still being recruited, and which workflows are the most time-consuming?",
+        "Which systems manage tenancy progression, references and open maintenance tickets?",
+        "What checklist and approvals are required before move-in?",
+        "What baseline time-to-move-in and staff admin time can we measure?"
+      ]
+    }
+  ]
+}

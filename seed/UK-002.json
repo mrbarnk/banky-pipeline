@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "import_id": "seed-uk-002",
+  "operation": "upsert_prospect",
+  "prospect": {
+    "external_id": "UK-002",
+    "company_name": "Unidentified employer (LinkedIn job 4499876636)",
+    "website": null,
+    "industry": null,
+    "country": "United Kingdom",
+    "priority": "medium",
+    "stage": "discovered",
+    "next_action": "Open the listing and record the employer and role",
+    "tags": [
+      "job-lead",
+      "unverified"
+    ]
+  },
+  "research": [
+    {
+      "id": "UK-002-R01",
+      "title": "Administrative job listing (unverified)",
+      "description": "A LinkedIn job listing saved as a potential lead. Employer, role and responsibilities have not been confirmed and must not be assumed.",
+      "source_url": "https://www.linkedin.com/jobs/view/4499876636/",
+      "date_researched": "2026-12-09",
+      "verification_status": "unverified",
+      "confidence": "low"
+    }
+  ],
+  "sources": [
+    {
+      "id": "UK-002-S01",
+      "title": "LinkedIn job listing",
+      "url": "https://www.linkedin.com/jobs/view/4499876636/",
+      "date_researched": "2026-12-09"
+    }
+  ],
+  "stages": [
+    {
+      "id": "UK-002-ST01",
+      "title": "Discovery",
+      "position": 1,
+      "status": "in_progress"
+    },
+    {
+      "id": "UK-002-ST02",
+      "title": "Company research",
+      "position": 2,
+      "status": "not_started"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "UK-002-T01",
+      "stage_id": "UK-002-ST01",
+      "title": "Open the listing and identify the employer",
+      "description": "Record the employer name, website, role title and whether the listing is still live. Do not infer anything that isn't on the page.",
+      "status": "ready",
+      "priority": "medium",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-002-T02",
+      "stage_id": "UK-002-ST02",
+      "title": "Decide whether to qualify or archive",
+      "description": "If the employer is a good fit, add the full journey; otherwise archive.",
+      "status": "not_started",
+      "priority": "medium",
+      "dependencies": [
+        "UK-002-T01"
+      ],
+      "conditional": false
+    }
+  ]
+}

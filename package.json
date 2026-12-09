@@ -1,0 +1,47 @@
+{
+  "name": "banky-sales-pipeline",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"wrangler dev --port 8787\" \"vite\"",
+    "dev:web": "vite",
+    "dev:api": "wrangler dev --port 8787",
+    "build": "tsc -b && vite build",
+    "typecheck": "tsc -b",
+    "test": "vitest run",
+    "db:migrate:local": "wrangler d1 migrations apply banky_pipeline --local",
+    "db:migrate:remote": "wrangler d1 migrations apply banky_pipeline --remote",
+    "deploy": "npm run build && wrangler d1 migrations apply banky_pipeline --remote && wrangler deploy",
+    "backup": "wrangler d1 export banky_pipeline --remote --output backups/backup-$(date +%Y%m%d-%H%M%S).sql"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "clsx": "^2.1.1",
+    "hono": "^4.13.24",
+    "lucide-react": "^1.89.0",
+    "mermaid": "^12.4.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261207.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "better-sqlite3": "^13.2.0",
+    "concurrently": "^10.1.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "~5.8",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7",
+    "wrangler": "^4.172.1"
+  }
+}

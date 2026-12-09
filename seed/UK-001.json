@@ -1,0 +1,458 @@
+{
+  "schema_version": "1.0",
+  "import_id": "seed-uk-001",
+  "operation": "upsert_prospect",
+  "prospect": {
+    "external_id": "UK-001",
+    "company_name": "RiverHomes",
+    "website": "https://riverhomes.co.uk/",
+    "industry": "Estate and letting agencies",
+    "city": "London",
+    "country": "United Kingdom",
+    "priority": "high",
+    "stage": "preparing_pitch",
+    "primary_contact_id": "UK-001-C01",
+    "estimated_setup_fee": 2000,
+    "estimated_monthly_fee": 400,
+    "currency": "GBP",
+    "next_action": "Build the personalised demonstration",
+    "tags": [
+      "waterside",
+      "houseboats",
+      "lettings"
+    ],
+    "specialisation": "Waterside properties, residential sales, lettings, property management and houseboats",
+    "outreach_sent": false,
+    "reply_received": false
+  },
+  "research": [
+    {
+      "id": "UK-001-R01",
+      "title": "Waterside specialist agency",
+      "description": "RiverHomes focuses on waterside properties: residential sales, lettings, property management and houseboats. Reconfirm current service range on the website before outreach.",
+      "source_url": "https://riverhomes.co.uk/",
+      "source_id": "UK-001-S01",
+      "date_researched": "2026-12-09",
+      "verification_status": "company_reported",
+      "confidence": "medium"
+    },
+    {
+      "id": "UK-001-R02",
+      "title": "Previously used Agent Extra for lead reactivation",
+      "description": "A supplier case study says RiverHomes worked with Agent Extra on reactivating a historic database and booking valuation appointments. This is a supplier's claim: it shows openness to outsourced/automated lead handling, but results and whether the arrangement is current are unverified.",
+      "source_url": "https://agentextra.co.uk/case-study-riverhomes-turning-a-historic-database-into-a-consistent-source-of-high-value-instructions/",
+      "source_id": "UK-001-S02",
+      "date_researched": "2026-12-09",
+      "verification_status": "supplier_reported",
+      "confidence": "medium"
+    },
+    {
+      "id": "UK-001-R03",
+      "title": "Open question: current tools and providers",
+      "description": "Unknown which CRM, portal feeds and enquiry handling tools are used now, and whether Agent Extra is still engaged. Verify in discovery.",
+      "date_researched": "2026-12-09",
+      "verification_status": "unverified",
+      "confidence": "low"
+    }
+  ],
+  "sources": [
+    {
+      "id": "UK-001-S01",
+      "title": "RiverHomes website",
+      "url": "https://riverhomes.co.uk/",
+      "date_researched": "2026-12-09"
+    },
+    {
+      "id": "UK-001-S02",
+      "title": "Agent Extra case study: RiverHomes",
+      "url": "https://agentextra.co.uk/case-study-riverhomes-turning-a-historic-database-into-a-consistent-source-of-high-value-instructions/",
+      "date_researched": "2026-12-09"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "UK-001-C01",
+      "name": "Russell Day",
+      "job_title": "Managing Director (listed previously)",
+      "business_email": null,
+      "source_url": "https://riverhomes.co.uk/",
+      "verification_date": null,
+      "primary": true,
+      "do_not_contact": false,
+      "contact_notes": "Reconfirm role and the right contact route before any outreach. No email address recorded; do not guess one."
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "UK-001-O01",
+      "title": "Inbound property enquiry agent",
+      "proposed_solution": "Answer and triage enquiries from the website and portals around the clock, capturing requirements and contact details for the team.",
+      "supporting_evidence": "Agent Extra case study shows interest in automated lead handling.",
+      "priority": "high",
+      "status": "hypothesis"
+    },
+    {
+      "id": "UK-001-O02",
+      "title": "Buyer and tenant qualification",
+      "proposed_solution": "Ask structured questions (budget, timing, mooring/houseboat needs, finance position) and summarise for a negotiator.",
+      "priority": "high",
+      "status": "hypothesis"
+    },
+    {
+      "id": "UK-001-O03",
+      "title": "Property matching",
+      "proposed_solution": "Match captured requirements against approved current listings, including niche waterside and houseboat stock.",
+      "priority": "medium",
+      "status": "hypothesis"
+    },
+    {
+      "id": "UK-001-O04",
+      "title": "Viewing appointment coordination",
+      "proposed_solution": "Offer viewing slots from an approved calendar and hand confirmation to staff.",
+      "priority": "medium",
+      "status": "hypothesis"
+    },
+    {
+      "id": "UK-001-O05",
+      "title": "Valuation request follow-ups",
+      "proposed_solution": "Follow up valuation requests and reactivated leads consistently; extends what the Agent Extra project started.",
+      "supporting_evidence": "Supplier case study on valuation appointment bookings.",
+      "priority": "high",
+      "status": "hypothesis"
+    },
+    {
+      "id": "UK-001-O06",
+      "title": "Tenant support and maintenance triage",
+      "proposed_solution": "Log tenant maintenance requests, ask for photos and urgency, route to the property manager; emergencies go straight to a human.",
+      "priority": "medium",
+      "status": "hypothesis"
+    }
+  ],
+  "stages": [
+    {
+      "id": "UK-001-ST01",
+      "title": "Discovery",
+      "position": 1,
+      "status": "completed"
+    },
+    {
+      "id": "UK-001-ST02",
+      "title": "Company research",
+      "position": 2,
+      "status": "completed"
+    },
+    {
+      "id": "UK-001-ST03",
+      "title": "Opportunity identification",
+      "position": 3,
+      "status": "completed"
+    },
+    {
+      "id": "UK-001-ST04",
+      "title": "Decision-maker identification",
+      "position": 4,
+      "status": "completed"
+    },
+    {
+      "id": "UK-001-ST05",
+      "title": "Pitch preparation",
+      "position": 5,
+      "status": "completed"
+    },
+    {
+      "id": "UK-001-ST06",
+      "title": "Demonstration preparation",
+      "position": 6,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-001-ST07",
+      "title": "Initial outreach",
+      "position": 7,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-001-ST08",
+      "title": "Follow-up",
+      "position": 8,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-001-ST09",
+      "title": "Reply received",
+      "position": 9,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-001-ST10",
+      "title": "Discovery meeting",
+      "position": 10,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-001-ST11",
+      "title": "Technical assessment",
+      "position": 11,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-001-ST12",
+      "title": "Proposal",
+      "position": 12,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-001-ST13",
+      "title": "Negotiation",
+      "position": 13,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-001-ST14",
+      "title": "Deal outcome",
+      "position": 14,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-001-ST15",
+      "title": "Onboarding",
+      "position": 15,
+      "status": "not_started"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "UK-001-T01",
+      "stage_id": "UK-001-ST01",
+      "title": "Capture prospect and source",
+      "description": "Identified during research into London waterside estate and letting agencies.",
+      "status": "completed",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": "2026-12-09",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-001-T02",
+      "stage_id": "UK-001-ST02",
+      "title": "Company research",
+      "description": "Services, specialisms and buying signals reviewed with sources.",
+      "status": "completed",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": "2026-12-09",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-001-T03",
+      "stage_id": "UK-001-ST03",
+      "title": "Identify automation opportunities",
+      "description": "Six opportunities documented as hypotheses.",
+      "status": "completed",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": "2026-12-09",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-001-T04",
+      "stage_id": "UK-001-ST04",
+      "title": "Decision-maker research",
+      "description": "Russell Day listed previously as Managing Director. Subject to reconfirmation before outreach.",
+      "status": "completed",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": "2026-12-09",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-001-T05",
+      "stage_id": "UK-001-ST05",
+      "title": "Personalised pitch preparation",
+      "description": "Pitch angle: build on their positive experience with database reactivation and appointment booking.",
+      "status": "completed",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": "2026-12-09",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-001-T06",
+      "stage_id": "UK-001-ST06",
+      "title": "Reconfirm Russell Day's role and contact route",
+      "description": "Check the current website, Companies House officers and LinkedIn. Do not guess an email address.",
+      "status": "ready",
+      "priority": "high",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-001-T07",
+      "stage_id": "UK-001-ST06",
+      "title": "Build RiverHomes Intelligent Property Assistant demo",
+      "description": "Synthetic listings and fictional enquiries only. Record a 60–90 second video.",
+      "status": "not_started",
+      "priority": "high",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-001-T08",
+      "stage_id": "UK-001-ST07",
+      "title": "Send LinkedIn introduction",
+      "description": "Optional channel; do not duplicate unwanted outreach.",
+      "status": "not_started",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [
+        "UK-001-T07"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "UK-001-T09",
+      "stage_id": "UK-001-ST07",
+      "title": "Review and send initial email",
+      "description": "Mark sent only after the email has actually been sent.",
+      "status": "not_started",
+      "priority": "high",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [
+        "UK-001-T07"
+      ],
+      "conditional": false,
+      "kind": "send_initial"
+    },
+    {
+      "id": "UK-001-T10",
+      "stage_id": "UK-001-ST08",
+      "title": "First follow-up",
+      "description": "Four UK business days after the actual initial email, if no reply and no opt-out.",
+      "status": "waiting",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [
+        "UK-001-T09"
+      ],
+      "conditional": true,
+      "kind": "follow_up_1"
+    },
+    {
+      "id": "UK-001-T11",
+      "stage_id": "UK-001-ST08",
+      "title": "Second and final follow-up",
+      "description": "Seven UK business days after the actual first follow-up, if no reply and no opt-out.",
+      "status": "waiting",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [
+        "UK-001-T10"
+      ],
+      "conditional": true,
+      "kind": "follow_up_2"
+    },
+    {
+      "id": "UK-001-T12",
+      "stage_id": "UK-001-ST09",
+      "title": "Record and classify reply",
+      "description": "Pauses pending follow-ups; preserves the original text.",
+      "status": "waiting",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": true,
+      "kind": "record_reply"
+    },
+    {
+      "id": "UK-001-T13",
+      "stage_id": "UK-001-ST10",
+      "title": "Discovery meeting",
+      "description": "Confirm enquiry volumes, current CRM/portal stack, what Agent Extra covered and success metric.",
+      "status": "not_started",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": true
+    },
+    {
+      "id": "UK-001-T14",
+      "stage_id": "UK-001-ST12",
+      "title": "Prepare proposal",
+      "description": "Proposed £2,000 setup + £400/month as a starting point only; tailor after discovery.",
+      "status": "not_started",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": true
+    }
+  ],
+  "messages": [],
+  "demos": [
+    {
+      "id": "UK-001-D01",
+      "name": "RiverHomes Intelligent Property Assistant",
+      "purpose": "Show an agent that captures buyer requirements, searches approved listings, qualifies the enquiry, coordinates a viewing and hands sensitive decisions to a human.",
+      "status": "not_started",
+      "scenario": "A fictional buyer asks about two-bedroom houseboats with a residential mooring in West London and wants a viewing next week.",
+      "workflow_steps": [
+        "Capture requirements: area, budget, mooring type, timing, finance position.",
+        "Search an approved mock listing set; never invent availability.",
+        "Qualify and summarise the enquiry for a negotiator.",
+        "Propose viewing slots from a mock calendar; staff approve before anything is sent.",
+        "Escalate offers, legal or sensitive questions to a human."
+      ],
+      "mermaid": "flowchart TD\n A[Buyer enquiry] --> B[Capture requirements]\n B --> C[Search approved mock listings]\n C --> D[Qualify and summarise]\n D --> E{Sensitive or uncertain?}\n E -->|Yes| F[Hand to negotiator]\n E -->|No| G[Propose viewing slots]\n G --> H{Staff approval}\n H --> I[Mock calendar update]\n I --> J[Audit log]",
+      "development_checklist": [
+        "Build synthetic listing dataset",
+        "Build conversation flow and escalation rules",
+        "Test edge cases",
+        "Record 60–90 second video",
+        "Save demo link and screenshots"
+      ],
+      "demo_url": null,
+      "video_url": null,
+      "repository_url": null,
+      "data_policy": "Synthetic data only; no real customer data without written authorisation."
+    }
+  ],
+  "proposals": [
+    {
+      "id": "UK-001-P01",
+      "title": "Indicative pilot",
+      "status": "draft",
+      "currency": "GBP",
+      "setup_fee": 2000,
+      "monthly_fee": 400,
+      "scope": "Intelligent Property Assistant pilot for inbound enquiries and viewing coordination.",
+      "assumptions": "Proposed only; not quoted, agreed or submitted. Scope and integrations subject to discovery."
+    }
+  ],
+  "notes": [
+    {
+      "id": "UK-001-N01",
+      "body": "No messages have been sent and no replies received. Pricing is proposed, not agreed. Reconfirm contact details before outreach."
+    }
+  ],
+  "discovery_questions": [
+    "Is Agent Extra still engaged, and what did the database reactivation achieve?",
+    "How do enquiries arrive today (portals, website, phone) and who answers them out of hours?",
+    "Which CRM and listing systems hold the current stock?",
+    "What would make a pilot worth continuing?"
+  ]
+}

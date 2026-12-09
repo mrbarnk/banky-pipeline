@@ -1,0 +1,683 @@
+{
+  "schema_version": "1.0",
+  "import_id": "uk-lettings-b001-uk-007-20261209",
+  "operation": "upsert_prospect",
+  "prospect": {
+    "external_id": "UK-007",
+    "company_name": "Greater London Properties",
+    "website": "https://www.greaterlondonproperties.co.uk/",
+    "industry": "Estate and letting agencies",
+    "city": "London",
+    "area": "Soho",
+    "country": "United Kingdom",
+    "address": "49 Broadwick Street, Soho, London W1F 9QR, United Kingdom",
+    "priority": "high",
+    "qualification_score": 9,
+    "qualification_score_max": 10,
+    "stage": "preparing_pitch",
+    "primary_contact_id": "UK-007-C01",
+    "general_email": null,
+    "phone": "+44 20 7734 4062",
+    "estimated_setup_fee": 3000,
+    "estimated_monthly_fee": 600,
+    "currency": "GBP",
+    "next_action": "Reconfirm outreach eligibility and contact; build the personalised demo",
+    "research_date": "2026-12-09",
+    "outreach_sent": false,
+    "reply_received": false
+  },
+  "research": [
+    {
+      "id": "UK-007-R01",
+      "title": "Agency scope",
+      "description": "Company LinkedIn describes independent residential sales, lettings and property management since 2003.",
+      "source_url": "https://uk.linkedin.com/company/greaterlondonproperties.co.uk",
+      "source_id": "UK-007-S01",
+      "date_researched": "2026-12-09",
+      "verification_status": "company_reported",
+      "confidence": "medium"
+    },
+    {
+      "id": "UK-007-R02",
+      "title": "Portfolio hiring signal",
+      "description": "A publicly indexed listing advertised Property & Portfolio Manager at £39k+ and described responsibility for tenants and open issues. Live listing status not confirmed.",
+      "source_url": "https://uk.linkedin.com/jobs/view/property-portfolio-manager-%C2%A339k%2Bsalary-depending-on-experience-at-greater-london-properties-4487759989",
+      "source_id": "UK-007-S03",
+      "date_researched": "2026-12-09",
+      "verification_status": "indexed_listing",
+      "confidence": "medium"
+    },
+    {
+      "id": "UK-007-R03",
+      "title": "Tenancy workflow hiring signal",
+      "description": "A separate indexed listing for Head of Tenancy & Client Experience describes managing deal-agreed to move-in files and removing administration from the team. Live status not confirmed.",
+      "source_url": "https://uk.linkedin.com/jobs/view/head-of-tenancy-client-experience-at-greater-london-properties-4490341635",
+      "source_id": "UK-007-S04",
+      "date_researched": "2026-12-09",
+      "verification_status": "indexed_listing",
+      "confidence": "medium"
+    },
+    {
+      "id": "UK-007-R04",
+      "title": "Founder recruiting",
+      "description": "Rob Hill publicly posted about recruiting a property manager to serve landlords and tenants.",
+      "source_url": "https://uk.linkedin.com/in/rob-hill-b7082616",
+      "source_id": "UK-007-S02",
+      "date_researched": "2026-12-09",
+      "verification_status": "company_reported",
+      "confidence": "medium"
+    }
+  ],
+  "sources": [
+    {
+      "id": "UK-007-S01",
+      "title": "Company LinkedIn",
+      "url": "https://uk.linkedin.com/company/greaterlondonproperties.co.uk",
+      "date_researched": "2026-12-09"
+    },
+    {
+      "id": "UK-007-S02",
+      "title": "Founder profile and hiring post",
+      "url": "https://uk.linkedin.com/in/rob-hill-b7082616",
+      "date_researched": "2026-12-09"
+    },
+    {
+      "id": "UK-007-S03",
+      "title": "Portfolio manager job",
+      "url": "https://uk.linkedin.com/jobs/view/property-portfolio-manager-%C2%A339k%2Bsalary-depending-on-experience-at-greater-london-properties-4487759989",
+      "date_researched": "2026-12-09"
+    },
+    {
+      "id": "UK-007-S04",
+      "title": "Tenancy experience job",
+      "url": "https://uk.linkedin.com/jobs/view/head-of-tenancy-client-experience-at-greater-london-properties-4490341635",
+      "date_researched": "2026-12-09"
+    },
+    {
+      "id": "UK-007-S05",
+      "title": "Director and public business email",
+      "url": "https://b-hivepartners.com/greater-london-properties/",
+      "date_researched": "2026-12-09"
+    },
+    {
+      "id": "UK-007-S06",
+      "title": "Companies House officers",
+      "url": "https://find-and-update.company-information.service.gov.uk/company/07454992/officers",
+      "date_researched": "2026-12-09"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "UK-007-C01",
+      "name": "Rob Hill",
+      "job_title": "Founder / Director",
+      "business_email": "rob@glp.co.uk",
+      "business_phone": "+44 20 7734 4062",
+      "linkedin_profile": "https://uk.linkedin.com/in/rob-hill-b7082616",
+      "source_url": "https://b-hivepartners.com/greater-london-properties/",
+      "verification_date": "2026-12-09",
+      "primary": true,
+      "do_not_contact": false,
+      "contact_notes": "Use rob@glp.co.uk only after rechecking role, address and applicable outreach rules. Main telephone is office number; direct email may be absent."
+    },
+    {
+      "id": "UK-007-C02",
+      "name": "Kate Hill",
+      "job_title": "Director / recruitment contact",
+      "business_email": "kate@glp.co.uk",
+      "source_url": "https://uk.linkedin.com/in/rob-hill-b7082616",
+      "verification_date": "2026-12-09",
+      "primary": false,
+      "do_not_contact": false,
+      "contact_notes": "Secondary route; confirm current role and email before use."
+    },
+    {
+      "id": "UK-007-C03",
+      "name": "Megan Cutforth",
+      "job_title": "Lettings Director",
+      "business_email": null,
+      "source_url": "https://uk.linkedin.com/company/greaterlondonproperties.co.uk",
+      "verification_date": "2026-12-09",
+      "primary": false,
+      "do_not_contact": false,
+      "contact_notes": "Secondary route; confirm current role and email before use."
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "UK-007-O01",
+      "title": "Tenancy progression tracker",
+      "proposed_solution": "Track missing move-in documents, deadlines and dependencies; draft chasers and escalate exceptions.",
+      "supporting_evidence": "Head of Tenancy & Client Experience listing describes deal-agreed to move-in quality.",
+      "priority": "high",
+      "status": "hypothesis",
+      "required_integrations": [
+        "Approved CRM or mock adapter",
+        "Shared inbox or mock message feed",
+        "Staff approval queue"
+      ],
+      "risks": [
+        "Existing automation may overlap; confirm during discovery",
+        "No autonomous eligibility, compliance, spending or safety decisions"
+      ],
+      "discovery_questions": [
+        "Are the advertised roles still being recruited, and which workflows are the most time-consuming?",
+        "Which systems manage tenancy progression, references and open maintenance tickets?",
+        "What checklist and approvals are required before move-in?",
+        "What baseline time-to-move-in and staff admin time can we measure?"
+      ]
+    },
+    {
+      "id": "UK-007-O02",
+      "title": "Portfolio issue tracker",
+      "proposed_solution": "Convert tenant messages into tickets with history, next action and responsible staff.",
+      "supporting_evidence": "Portfolio manager listing describes tenants and open issues.",
+      "priority": "medium",
+      "status": "hypothesis",
+      "required_integrations": [
+        "Approved CRM or mock adapter",
+        "Shared inbox or mock message feed",
+        "Staff approval queue"
+      ],
+      "risks": [
+        "Existing automation may overlap; confirm during discovery",
+        "No autonomous eligibility, compliance, spending or safety decisions"
+      ],
+      "discovery_questions": [
+        "Is this process already automated?",
+        "What would make a pilot valuable?"
+      ]
+    },
+    {
+      "id": "UK-007-O03",
+      "title": "Management reporting",
+      "proposed_solution": "Prepare a weekly exceptions and landlord-update summary.",
+      "supporting_evidence": "The listings emphasise coordination across teams and quality.",
+      "priority": "medium",
+      "status": "hypothesis",
+      "required_integrations": [
+        "Approved CRM or mock adapter",
+        "Shared inbox or mock message feed",
+        "Staff approval queue"
+      ],
+      "risks": [
+        "Existing automation may overlap; confirm during discovery",
+        "No autonomous eligibility, compliance, spending or safety decisions"
+      ],
+      "discovery_questions": [
+        "Is this process already automated?",
+        "What would make a pilot valuable?"
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "UK-007-ST01",
+      "title": "Discovery",
+      "position": 1,
+      "status": "completed"
+    },
+    {
+      "id": "UK-007-ST02",
+      "title": "Company research",
+      "position": 2,
+      "status": "completed"
+    },
+    {
+      "id": "UK-007-ST03",
+      "title": "Opportunity identification",
+      "position": 3,
+      "status": "completed"
+    },
+    {
+      "id": "UK-007-ST04",
+      "title": "Decision-maker identification",
+      "position": 4,
+      "status": "completed"
+    },
+    {
+      "id": "UK-007-ST05",
+      "title": "Pitch preparation",
+      "position": 5,
+      "status": "completed"
+    },
+    {
+      "id": "UK-007-ST06",
+      "title": "Demonstration preparation",
+      "position": 6,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-007-ST07",
+      "title": "Initial outreach",
+      "position": 7,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-007-ST08",
+      "title": "Follow-up",
+      "position": 8,
+      "status": "waiting"
+    },
+    {
+      "id": "UK-007-ST09",
+      "title": "Reply received",
+      "position": 9,
+      "status": "waiting"
+    },
+    {
+      "id": "UK-007-ST10",
+      "title": "Discovery meeting",
+      "position": 10,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-007-ST11",
+      "title": "Technical assessment",
+      "position": 11,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-007-ST12",
+      "title": "Proposal",
+      "position": 12,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-007-ST13",
+      "title": "Negotiation",
+      "position": 13,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-007-ST14",
+      "title": "Deal outcome",
+      "position": 14,
+      "status": "not_started"
+    },
+    {
+      "id": "UK-007-ST15",
+      "title": "Onboarding",
+      "position": 15,
+      "status": "not_started"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "UK-007-T01",
+      "stage_id": "UK-007-ST01",
+      "title": "Capture prospect and source",
+      "description": "Business located via equivalent central London local search.",
+      "status": "completed",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": "2026-12-09",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-007-T02",
+      "stage_id": "UK-007-ST02",
+      "title": "Research services and signals",
+      "description": "Review evidence and source URLs; no internal audit performed.",
+      "status": "completed",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": "2026-12-09",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-007-T03",
+      "stage_id": "UK-007-ST03",
+      "title": "Identify automation opportunities",
+      "description": "Document hypotheses and risks.",
+      "status": "completed",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": "2026-12-09",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-007-T04",
+      "stage_id": "UK-007-ST04",
+      "title": "Identify decision-makers",
+      "description": "Named roles and available public business contact routes recorded.",
+      "status": "completed",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": "2026-12-09",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-007-T05",
+      "stage_id": "UK-007-ST05",
+      "title": "Draft outreach sequence",
+      "description": "Drafts only; not sent.",
+      "status": "completed",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": "2026-12-09",
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-007-T06",
+      "stage_id": "UK-007-ST06",
+      "title": "Reconfirm legal entity, contact and existing systems",
+      "description": "Check UK corporate subscriber status, contact role/address, suppression list and current evidence. If unclear obtain consent or hold.",
+      "status": "ready",
+      "priority": "high",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": false
+    },
+    {
+      "id": "UK-007-T07",
+      "stage_id": "UK-007-ST06",
+      "title": "Build personalised demo",
+      "description": "GLP Tenancy Progression Copilot using synthetic data. Record a 60–90-second video; no real integration.",
+      "status": "not_started",
+      "priority": "high",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [
+        "UK-007-T06"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "UK-007-T08",
+      "stage_id": "UK-007-ST07",
+      "title": "Review and send introduction",
+      "description": "Only after outreach compliance and demo review; mark sent only after actual send.",
+      "status": "not_started",
+      "priority": "high",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [
+        "UK-007-T07"
+      ],
+      "conditional": false
+    },
+    {
+      "id": "UK-007-T09",
+      "stage_id": "UK-007-ST08",
+      "title": "First follow-up",
+      "description": "Four UK business days after actual initial send if no reply and no opt-out.",
+      "status": "waiting",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [
+        "UK-007-T08"
+      ],
+      "conditional": true
+    },
+    {
+      "id": "UK-007-T10",
+      "stage_id": "UK-007-ST08",
+      "title": "Second and final follow-up",
+      "description": "Seven UK business days after actual first follow-up if no reply and no opt-out; then close the sequence.",
+      "status": "waiting",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [
+        "UK-007-T09"
+      ],
+      "conditional": true
+    },
+    {
+      "id": "UK-007-T11",
+      "stage_id": "UK-007-ST09",
+      "title": "Record and classify reply",
+      "description": "Pause pending follow-ups; preserve original text; export context for AI assistance.",
+      "status": "waiting",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": true
+    },
+    {
+      "id": "UK-007-T12",
+      "stage_id": "UK-007-ST10",
+      "title": "Discovery call",
+      "description": "Ask the prospect-specific questions; confirm problems, volumes, current stack and success metric.",
+      "status": "not_started",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": true
+    },
+    {
+      "id": "UK-007-T13",
+      "stage_id": "UK-007-ST11",
+      "title": "Confirm technical scope",
+      "description": "Map permissions, API access, data retention, approval rules and baseline.",
+      "status": "not_started",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": true
+    },
+    {
+      "id": "UK-007-T14",
+      "stage_id": "UK-007-ST12",
+      "title": "Prepare proposal",
+      "description": "Use proposed fees only as discussion starting points; tailor after discovery.",
+      "status": "not_started",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": true
+    },
+    {
+      "id": "UK-007-T15",
+      "stage_id": "UK-007-ST13",
+      "title": "Negotiate and approve contract",
+      "description": "Confirm scope, payment, data processing and pilot acceptance criteria.",
+      "status": "not_started",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": true
+    },
+    {
+      "id": "UK-007-T16",
+      "stage_id": "UK-007-ST14",
+      "title": "Record outcome",
+      "description": "Won / lost / on hold; record reason and contracted revenue only if agreed.",
+      "status": "not_started",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": true
+    },
+    {
+      "id": "UK-007-T17",
+      "stage_id": "UK-007-ST15",
+      "title": "Onboard and deliver",
+      "description": "Kickoff after signed agreement; create integration/test plan.",
+      "status": "not_started",
+      "priority": "medium",
+      "due_date": null,
+      "completed_date": null,
+      "dependencies": [],
+      "conditional": true
+    }
+  ],
+  "messages": [
+    {
+      "id": "UK-007-M01",
+      "type": "initial_email",
+      "channel": "email",
+      "direction": "outbound",
+      "recipient": "rob@glp.co.uk",
+      "subject": "An idea to support GLP’s tenancy and portfolio teams",
+      "body": "Hi Rob,\n\nI came across GLP’s advertised Property & Portfolio Manager and Head of Tenancy & Client Experience roles. The emphasis on coordinating tenant issues and keeping files moving from deal agreed to move-in caught my attention.\n\nI’m building AI workflow assistants that could support those teams by tracking missing documents, preparing routine chasers, organising open issues and drafting handovers. It would not replace the judgement or relationships of your property managers.\n\nWould you be open to a 15-minute conversation? I’d be happy to prepare a short demonstration using fictional data.\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+      "status": "draft",
+      "created_date": "2026-12-09",
+      "scheduled_date": null,
+      "sent_date": null,
+      "stage_id": "UK-007-ST07",
+      "condition": "After verification and demo preparation",
+      "reply_to_message_id": null
+    },
+    {
+      "id": "UK-007-M02",
+      "type": "linkedin_introduction",
+      "channel": "linkedin",
+      "direction": "outbound",
+      "recipient": "Rob Hill",
+      "subject": null,
+      "body": "Hi Rob, I came across Greater London Properties while researching London property agencies. I’m building AI workflow assistants and have an idea to support your team’s existing processes. I’d love to connect.",
+      "status": "draft",
+      "created_date": "2026-12-09",
+      "scheduled_date": null,
+      "sent_date": null,
+      "stage_id": "UK-007-ST07",
+      "condition": "Optional alternative channel; do not duplicate unwanted outreach",
+      "reply_to_message_id": null
+    },
+    {
+      "id": "UK-007-M03",
+      "type": "follow_up_1",
+      "channel": "email",
+      "direction": "outbound",
+      "recipient": "rob@glp.co.uk",
+      "subject": "Re: An idea to support GLP’s tenancy and portfolio teams",
+      "body": "Hi Rob,\n\nJust following up on my earlier note. One pilot could take a sample tenancy file and show exactly what is missing, who needs to act and what message is ready for approval. That would give your team a concrete way to assess whether the admin burden could be reduced.\n\nWould it be useful if I sent over a short example?\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+      "status": "draft",
+      "created_date": "2026-12-09",
+      "scheduled_date": null,
+      "sent_date": null,
+      "stage_id": "UK-007-ST08",
+      "condition": "4 UK business days after actual initial email, only if no reply or opt-out",
+      "reply_to_message_id": "UK-007-M01"
+    },
+    {
+      "id": "UK-007-M04",
+      "type": "follow_up_2_final",
+      "channel": "email",
+      "direction": "outbound",
+      "recipient": "rob@glp.co.uk",
+      "subject": "Re: An idea to support GLP’s tenancy and portfolio teams",
+      "body": "Hi Rob,\n\nI wanted to close the loop on the GLP Tenancy Progression Copilot idea. If this is a priority, I’d be happy to discuss a small pilot around one workflow. If not, no problem at all.\n\nKind regards,\nEmmanuel Bankole\nFounder, Banky\nhttps://usebanky.app\n\nIf this is not relevant, please let me know and I will not follow up.",
+      "status": "draft",
+      "created_date": "2026-12-09",
+      "scheduled_date": null,
+      "sent_date": null,
+      "stage_id": "UK-007-ST08",
+      "condition": "7 UK business days after actual follow-up 1, only if no reply or opt-out; then stop",
+      "reply_to_message_id": "UK-007-M01"
+    }
+  ],
+  "demos": [
+    {
+      "id": "UK-007-D01",
+      "name": "GLP Tenancy Progression Copilot",
+      "purpose": "Tenancy progression and portfolio operations copilot, explicitly supporting staff rather than replacing the advertised hires.",
+      "status": "not_started",
+      "scenario": "A mock tenancy is agreed with an outstanding reference, document and move-in appointment.",
+      "workflow_steps": [
+        "Load a fictional tenancy file with required fields, consented document metadata and deadlines.",
+        "Compare it against a configurable staff-approved checklist and identify missing items.",
+        "Draft a chaser and assign a review task; distinguish a blocked file from a routine reminder.",
+        "Route compliance, eligibility, affordability and approval decisions to authorised staff.",
+        "Show a queue dashboard of blocked files, next actions and audit history."
+      ],
+      "architecture": "Synthetic input → classify/extract → retrieve approved records → draft action → human review → mock CRM/calendar/ticket update → audit log",
+      "mermaid": "flowchart TD\n A[Sample enquiry] --> B[Classify and extract]\n B --> C[Approved mock records]\n C --> D[Draft next action]\n D --> E{Human approval}\n E -->|Approve| F[Mock system update]\n E -->|Reject or uncertain| G[Human review]\n F --> H[Audit log]",
+      "test_cases": [
+        {
+          "name": "Complete routine request",
+          "expected": "Correct structured draft and appropriate owner; nothing is sent."
+        },
+        {
+          "name": "Incomplete or ambiguous request",
+          "expected": "Ask for missing information or queue for review."
+        },
+        {
+          "name": "Sensitive or high-risk request",
+          "expected": "Human escalation; no automated eligibility, legal, emergency or spending decision."
+        },
+        {
+          "name": "Unapproved integration",
+          "expected": "No external writes; log simulated action only."
+        }
+      ],
+      "development_checklist": [
+        "Build synthetic dataset",
+        "Build demo workflow and approval screen",
+        "Test exceptions and permissions",
+        "Record 60–90 second demo",
+        "Save demo link and screenshots"
+      ],
+      "demo_url": null,
+      "video_url": null,
+      "success_metrics": "Time spent on file chasing; missing-item detection; overdue actions; time to move-in (with baseline)"
+    }
+  ],
+  "meetings": [],
+  "proposals": [
+    {
+      "id": "UK-007-P01",
+      "title": "Indicative single-workflow pilot",
+      "status": "draft",
+      "currency": "GBP",
+      "setup_fee": 3000,
+      "monthly_fee": 600,
+      "scope": "Tenancy progression and portfolio operations copilot, explicitly supporting staff rather than replacing the advertised hires.",
+      "assumptions": "Illustrative only; not quoted, agreed or submitted. Integrations and scope subject to discovery. Usage costs and VAT to be confirmed.",
+      "acceptance_criteria": "Time spent on file chasing; missing-item detection; overdue actions; time to move-in (with baseline)"
+    }
+  ],
+  "notes": [
+    {
+      "id": "UK-007-N01",
+      "body": "The indexed job posts may have closed; current hiring status, software, budget and workload are unknown."
+    },
+    {
+      "id": "UK-007-N02",
+      "body": "Source is an equivalent local business search; exact shared Google Maps list/order unavailable. Score is subjective."
+    },
+    {
+      "id": "UK-007-N03",
+      "body": "All follow-ups conditional. On any reply pause sequence. If opt-out suppress future outreach. On interest offer a tailored demo and discovery call; on existing tool ask what is missing; on price request clarify workflow then offer indicative pilot; on decline stop."
+    }
+  ],
+  "suggested_next_actions": [
+    {
+      "task_id": "UK-007-T06",
+      "title": "Reconfirm contact, corporate status and outreach eligibility"
+    },
+    {
+      "task_id": "UK-007-T07",
+      "title": "Build GLP Tenancy Progression Copilot"
+    }
+  ],
+  "follow_up_policy": {
+    "timezone": "Europe/London",
+    "initial_offset_business_days": 4,
+    "second_offset_business_days": 7,
+    "max_followups": 2,
+    "pause_on_reply": true,
+    "cancel_on_optout": true
+  },
+  "discovery_questions": [
+    "Are the advertised roles still being recruited, and which workflows are the most time-consuming?",
+    "Which systems manage tenancy progression, references and open maintenance tickets?",
+    "What checklist and approvals are required before move-in?",
+    "What baseline time-to-move-in and staff admin time can we measure?"
+  ]
+}
