@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageSquareReply, Send, CalendarClock, History, CheckCircle2 } from 'lucide-react';
+import { MessageSquareReply, Send, CalendarClock, History, CheckCircle2, Upload } from 'lucide-react';
 import { api, useAction, useDashboard, useTaskViews } from '../lib/api';
 import { Page } from '../components/Layout';
-import { Badge, Empty, ErrorBox, Loading, Section, cn, useRun } from '../components/ui';
+import { Badge, Button, Empty, ErrorBox, Loading, Modal, Section, cn, useRun } from '../components/ui';
+import { ImportPanel } from '../components/ImportPanel';
 import { CompanyAvatar, DueBadge, StageBadge, TaskLine } from '../components/bits';
 import { fmtDate, money, timeAgo, humanize } from '../lib/format';
 import { PIPELINE_STAGES } from '../../shared/constants';
@@ -34,6 +35,7 @@ export function TodayPage() {
   const { data, isLoading, error } = useDashboard();
   const tasks = useTaskViews();
   const [view, setView] = useState<(typeof VIEWS)[number][0]>('today');
+  const [uploading, setUploading] = useState(false);
   const run = useRun();
   const complete = useAction((id: string) => api(`/tasks/${id}`, { method: 'PATCH', body: { status: 'completed' } }));
 
@@ -44,7 +46,18 @@ export function TodayPage() {
   const greeting = new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 18 ? 'Good afternoon' : 'Good evening';
 
   return (
-    <Page title={greeting} subtitle={`${fmtDate(data.today)} · ${data.focus.length} thing${data.focus.length === 1 ? '' : 's'} need attention${m.overdue_tasks ? `, ${m.overdue_tasks} overdue` : ''}`}>
+    <Page
+      title={greeting}
+      subtitle={`${fmtDate(data.today)} · ${data.focus.length} thing${data.focus.length === 1 ? '' : 's'} need attention${m.overdue_tasks ? `, ${m.overdue_tasks} overdue` : ''}`}
+      actions={
+        <Button variant="primary" onClick={() => setUploading(true)}>
+          <Upload className="size-4" /> Upload research
+        </Button>
+      }
+    >
+      <Modal open={uploading} onClose={() => setUploading(false)} title="Upload research" wide>
+        <ImportPanel compact />
+      </Modal>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
         <Metric label="Prospects" value={m.total} sub={`${m.researching} in research/prep`} to="/prospects" />
         <Metric label="Ready to send" value={m.ready_for_outreach} to="/pipeline" />
