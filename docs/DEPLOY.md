@@ -92,3 +92,14 @@ npm run deploy
 ```
 
 New migrations in `migrations/` are applied automatically before the new code goes live.
+
+## Email sending (cf-mail)
+
+The app sends approved drafts through the cf-mail Worker (service binding `CFMAIL` in `wrangler.jsonc`), only when you press **Send email**.
+
+```bash
+npx wrangler secret put CFMAIL_API_KEY          # the cf-mail API key
+npx wrangler secret put CFMAIL_WEBHOOK_SECRET   # optional: instant replies
+```
+
+Replies are checked every 10 minutes by a cron trigger. For instant replies, set the mailbox's Reply webhook to `https://<your app>/api/webhooks/cfmail` and store its signing secret as `CFMAIL_WEBHOOK_SECRET`. Settings → Email sending shows the status and has a **Test connection** button.
